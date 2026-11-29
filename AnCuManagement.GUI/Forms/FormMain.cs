@@ -90,9 +90,9 @@ namespace AnCuManagement.GUI.Forms
         private void mnuDanhSachPhong_Click(object? sender, EventArgs e) => OpenChildForm(new FormPhong(_currentUser));
         private void mnuThietBiPhong_Click(object? sender, EventArgs e) => OpenChildForm(new FormThietBiPhong(_currentUser));
         private void mnuKhachThue_Click(object? sender, EventArgs e) => OpenChildForm(new FormKhachThue(_currentUser));
-        private void mnuDanhSachHopDong_Click(object? sender, EventArgs e) => ShowModulePending("Phân hệ Hợp đồng thuê nhà (Lê Ngọc Quyền - UC4)");
-        private void mnuChiSoDienNuoc_Click(object? sender, EventArgs e) => ShowModulePending("Phân hệ Chỉ số điện nước (Lê Ngọc Quyền - UC5)");
-        private void mnuDichVu_Click(object? sender, EventArgs e) => ShowModulePending("Phân hệ Quản lý dịch vụ (Lê Ngọc Quyền - UC5)");
+        private void mnuDanhSachHopDong_Click(object? sender, EventArgs e) => OpenChildForm(new FormHopDong(_currentUser));
+        private void mnuChiSoDienNuoc_Click(object? sender, EventArgs e) => OpenChildForm(new FormChiSoDienNuoc(_currentUser));
+        private void mnuDichVu_Click(object? sender, EventArgs e) => OpenChildForm(new FormDichVu(_currentUser));
         private void mnuHoaDon_Click(object? sender, EventArgs e) => ShowModulePending("Phân hệ Hóa đơn thanh toán (Nguyễn Văn Tiến - UC6)");
         private void mnuYeuCau_Click(object? sender, EventArgs e) => ShowModulePending("Phân hệ Yêu cầu thông báo (Nguyễn Văn Tiến - UC7)");
         private void mnuBaoCao_Click(object? sender, EventArgs e) => ShowModulePending("Phân hệ Báo cáo thống kê (Nguyễn Văn Tiến - UC8)");
