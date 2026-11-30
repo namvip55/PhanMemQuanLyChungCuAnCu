@@ -305,7 +305,27 @@ namespace AnCuManagement.GUI.Forms
                 string tieuDe = $"[Yêu cầu HĐ-{_selectedMaHopDong}] {loai} căn hộ {soPhong}";
                 string noiDung = $"Cư dân: {cboKhachThue.Text} (SĐT: {_currentUser?.SoDienThoai ?? ""}) gửi yêu cầu {loai} cho hợp đồng số HD-{_selectedMaHopDong:D5} căn hộ {soPhong}. Thời hạn kết thúc hiện tại: {dtpNgayKetThuc.Value:dd/MM/yyyy}.";
 
-                MessageBox.Show($"Đã ghi nhận yêu cầu '{loai}' thành công tới Ban Quản lý tòa nhà!\nBan Quản lý sẽ liên hệ lại với bạn sớm.", "Gửi yêu cầu thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                var yc = new YeuCauDTO
+                {
+                    MaPhong = maPhong,
+                    MaKhachThue = maKhach,
+                    LoaiYeuCau = AppConstants.LOAI_YEU_CAU_HOP_DONG,
+                    TieuDe = tieuDe,
+                    NoiDung = noiDung,
+                    NgayGui = DateTime.Now,
+                    TrangThai = AppConstants.TRANG_THAI_YEU_CAU_MOI
+                };
+
+                var ycBLL = new YeuCauThongBaoBLL();
+                var res = ycBLL.ThemYeuCau(yc);
+                if (res.Success)
+                {
+                    MessageBox.Show($"Đã gửi yêu cầu '{loai}' thành công tới Ban Quản lý tòa nhà!\nBan Quản lý sẽ liên hệ lại với bạn sớm.", "Gửi yêu cầu thành công (UC4/UC7)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Gửi yêu cầu thất bại: " + res.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
             catch (Exception ex)
             {
