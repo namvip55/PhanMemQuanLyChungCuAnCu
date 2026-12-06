@@ -1,5 +1,4 @@
 using System;
-using System.Drawing;
 using System.Windows.Forms;
 using AnCuManagement.BLL;
 using AnCuManagement.DTO;
@@ -36,7 +35,6 @@ namespace AnCuManagement.GUI.Forms
 
                 if (taiKhoan == null)
                 {
-                    lblThongBao.ForeColor = Color.FromArgb(211, 47, 47);
                     lblThongBao.Text = message;
                     txtMatKhau.Clear();
                     txtMatKhau.Focus();
@@ -58,7 +56,6 @@ namespace AnCuManagement.GUI.Forms
             }
             catch (Exception ex)
             {
-                lblThongBao.ForeColor = Color.FromArgb(211, 47, 47);
                 lblThongBao.Text = "Lỗi kết nối CSDL: " + ex.Message;
             }
         }

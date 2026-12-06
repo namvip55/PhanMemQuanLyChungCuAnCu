@@ -104,7 +104,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // pnlTop
             // 
-            this.pnlTop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(118)))), ((int)(((byte)(210)))));
             this.pnlTop.Controls.Add(this.lblTitle);
             this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTop.Location = new System.Drawing.Point(0, 0);
@@ -115,8 +114,6 @@ namespace AnCuManagement.GUI.Forms
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(15, 12);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(655, 25);
@@ -128,7 +125,6 @@ namespace AnCuManagement.GUI.Forms
             this.tabControl1.Controls.Add(this.tabYeuCau);
             this.tabControl1.Controls.Add(this.tabThongBao);
             this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.tabControl1.Location = new System.Drawing.Point(0, 50);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
@@ -137,7 +133,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // tabYeuCau
             // 
-            this.tabYeuCau.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabYeuCau.Controls.Add(this.grpDanhGia);
             this.tabYeuCau.Controls.Add(this.grpXuLy);
             this.tabYeuCau.Controls.Add(this.dgvYeuCau);
@@ -164,17 +159,12 @@ namespace AnCuManagement.GUI.Forms
             // 
             // btnDanhGia
             // 
-            this.btnDanhGia.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(152)))), ((int)(((byte)(0)))));
-            this.btnDanhGia.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDanhGia.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDanhGia.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnDanhGia.ForeColor = System.Drawing.Color.White;
             this.btnDanhGia.Location = new System.Drawing.Point(190, 27);
             this.btnDanhGia.Name = "btnDanhGia";
             this.btnDanhGia.Size = new System.Drawing.Size(130, 32);
             this.btnDanhGia.TabIndex = 2;
-            this.btnDanhGia.Text = "★ Gửi đánh giá";
-            this.btnDanhGia.UseVisualStyleBackColor = false;
+            this.btnDanhGia.Text = "Gửi đánh giá";
+            this.btnDanhGia.UseVisualStyleBackColor = true;
             this.btnDanhGia.Click += new System.EventHandler(this.btnDanhGia_Click);
             // 
             // nudSao
@@ -206,7 +196,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblSao.Name = "lblSao";
             this.lblSao.Size = new System.Drawing.Size(100, 19);
             this.lblSao.TabIndex = 0;
-            this.lblSao.Text = "Mức độ (1-5★):";
+            this.lblSao.Text = "Mức độ (1-5):";
             // 
             // grpXuLy
             // 
@@ -226,17 +216,12 @@ namespace AnCuManagement.GUI.Forms
             // 
             // btnCapNhatXuLy
             // 
-            this.btnCapNhatXuLy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(118)))), ((int)(((byte)(210)))));
-            this.btnCapNhatXuLy.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCapNhatXuLy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCapNhatXuLy.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnCapNhatXuLy.ForeColor = System.Drawing.Color.White;
             this.btnCapNhatXuLy.Location = new System.Drawing.Point(680, 27);
             this.btnCapNhatXuLy.Name = "btnCapNhatXuLy";
             this.btnCapNhatXuLy.Size = new System.Drawing.Size(135, 32);
             this.btnCapNhatXuLy.TabIndex = 4;
             this.btnCapNhatXuLy.Text = "Cập nhật tiến độ";
-            this.btnCapNhatXuLy.UseVisualStyleBackColor = false;
+            this.btnCapNhatXuLy.UseVisualStyleBackColor = true;
             this.btnCapNhatXuLy.Click += new System.EventHandler(this.btnCapNhatXuLy_Click);
             // 
             // txtKetQua
@@ -285,7 +270,6 @@ namespace AnCuManagement.GUI.Forms
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvYeuCau.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvYeuCau.BackgroundColor = System.Drawing.Color.White;
             this.dgvYeuCau.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvYeuCau.Location = new System.Drawing.Point(10, 135);
             this.dgvYeuCau.MultiSelect = false;
@@ -320,17 +304,12 @@ namespace AnCuManagement.GUI.Forms
             // 
             // btnGuiYeuCau
             // 
-            this.btnGuiYeuCau.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
-            this.btnGuiYeuCau.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnGuiYeuCau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGuiYeuCau.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnGuiYeuCau.ForeColor = System.Drawing.Color.White;
             this.btnGuiYeuCau.Location = new System.Drawing.Point(990, 70);
             this.btnGuiYeuCau.Name = "btnGuiYeuCau";
             this.btnGuiYeuCau.Size = new System.Drawing.Size(160, 32);
             this.btnGuiYeuCau.TabIndex = 8;
-            this.btnGuiYeuCau.Text = "✈ Gửi yêu cầu";
-            this.btnGuiYeuCau.UseVisualStyleBackColor = false;
+            this.btnGuiYeuCau.Text = "Gửi yêu cầu";
+            this.btnGuiYeuCau.UseVisualStyleBackColor = true;
             this.btnGuiYeuCau.Click += new System.EventHandler(this.btnGuiYeuCau_Click);
             // 
             // txtNoiDung
@@ -359,7 +338,6 @@ namespace AnCuManagement.GUI.Forms
             // lblTieuDe
             // 
             this.lblTieuDe.AutoSize = true;
-            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.lblTieuDe.Location = new System.Drawing.Point(475, 31);
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(58, 17);
@@ -407,7 +385,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // tabThongBao
             // 
-            this.tabThongBao.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabThongBao.Controls.Add(this.dgvThongBao);
             this.tabThongBao.Controls.Add(this.grpDangTB);
             this.tabThongBao.Location = new System.Drawing.Point(4, 26);
@@ -425,7 +402,6 @@ namespace AnCuManagement.GUI.Forms
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvThongBao.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvThongBao.BackgroundColor = System.Drawing.Color.White;
             this.dgvThongBao.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvThongBao.Location = new System.Drawing.Point(10, 135);
             this.dgvThongBao.MultiSelect = false;
@@ -459,17 +435,12 @@ namespace AnCuManagement.GUI.Forms
             // 
             // btnDangThongBao
             // 
-            this.btnDangThongBao.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(118)))), ((int)(((byte)(210)))));
-            this.btnDangThongBao.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDangThongBao.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDangThongBao.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnDangThongBao.ForeColor = System.Drawing.Color.White;
             this.btnDangThongBao.Location = new System.Drawing.Point(990, 70);
             this.btnDangThongBao.Name = "btnDangThongBao";
             this.btnDangThongBao.Size = new System.Drawing.Size(160, 32);
             this.btnDangThongBao.TabIndex = 8;
-            this.btnDangThongBao.Text = "📢 Đăng thông báo";
-            this.btnDangThongBao.UseVisualStyleBackColor = false;
+            this.btnDangThongBao.Text = "Đăng thông báo";
+            this.btnDangThongBao.UseVisualStyleBackColor = true;
             this.btnDangThongBao.Click += new System.EventHandler(this.btnDangThongBao_Click);
             // 
             // cboPhongTB
@@ -538,7 +509,6 @@ namespace AnCuManagement.GUI.Forms
             // lblTieuDeTB
             // 
             this.lblTieuDeTB.AutoSize = true;
-            this.lblTieuDeTB.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.lblTieuDeTB.Location = new System.Drawing.Point(15, 31);
             this.lblTieuDeTB.Name = "lblTieuDeTB";
             this.lblTieuDeTB.Size = new System.Drawing.Size(58, 17);
@@ -549,7 +519,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.ClientSize = new System.Drawing.Size(1200, 610);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.pnlTop);

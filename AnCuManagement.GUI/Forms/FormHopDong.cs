@@ -384,21 +384,15 @@ BÊN THUÊ (BÊN B):
                 var pnlTopPrint = new Panel
                 {
                     Dock = DockStyle.Top,
-                    Height = 45,
-                    BackColor = System.Drawing.Color.FromArgb(245, 247, 250),
-                    Padding = new Padding(5)
+                    Height = 45
                 };
 
                 var btnPrint = new Button
                 {
-                    Text = "🖨 In / Lưu PDF",
-                    BackColor = System.Drawing.Color.FromArgb(0, 150, 136),
-                    ForeColor = System.Drawing.Color.White,
-                    Font = new System.Drawing.Font("Segoe UI", 9.5f, FontStyle.Bold),
-                    FlatStyle = FlatStyle.Flat,
+                    Text = "In / Lưu PDF",
+                    UseVisualStyleBackColor = true,
                     Size = new System.Drawing.Size(140, 32),
-                    Location = new System.Drawing.Point(10, 6),
-                    Cursor = Cursors.Hand
+                    Location = new System.Drawing.Point(10, 6)
                 };
 
                 btnPrint.Click += (s, ev) =>

@@ -1,6 +1,5 @@
 using System;
 using System.Data;
-using System.Drawing;
 using System.Windows.Forms;
 using AnCuManagement.BLL;
 using AnCuManagement.Common;
@@ -85,8 +84,7 @@ namespace AnCuManagement.GUI.Forms
                         TrangThai = row["TrangThai"]?.ToString() ?? AppConstants.TRANG_THAI_PHONG_TRONG,
                         GiaThue = FormatHelper.FormatTienVND(Convert.ToDecimal(row["GiaThue"] ?? 0)),
                         ThongTinPhu = $"Tầng {row["Tang"]} | {row["DienTich"]} m²",
-                        Margin = new Padding(8),
-                        Cursor = Cursors.Hand
+                        Margin = new Padding(8)
                     };
 
                     AttachCardClickEvents(card, row);
@@ -162,32 +160,6 @@ namespace AnCuManagement.GUI.Forms
             if (dgvPhong.Columns.Contains("MoTa")) dgvPhong.Columns["MoTa"].HeaderText = "Mô tả";
             if (dgvPhong.Columns.Contains("MaToaNha")) dgvPhong.Columns["MaToaNha"].Visible = false;
             if (dgvPhong.Columns.Contains("TenToaNha")) dgvPhong.Columns["TenToaNha"].HeaderText = "Tòa nhà";
-        }
-
-        private void dgvPhong_RowPrePaint(object? sender, DataGridViewRowPrePaintEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.RowIndex >= dgvPhong.Rows.Count) return;
-
-            var row = dgvPhong.Rows[e.RowIndex];
-            if (row.Cells["TrangThai"].Value == null) return;
-
-            string status = row.Cells["TrangThai"].Value.ToString() ?? "";
-            if (AppConstants.IsTrong(status))
-            {
-                row.DefaultCellStyle.BackColor = Color.FromArgb(232, 245, 233);
-            }
-            else if (AppConstants.IsDangThue(status))
-            {
-                row.DefaultCellStyle.BackColor = Color.FromArgb(227, 242, 253);
-            }
-            else if (AppConstants.IsSuaChua(status))
-            {
-                row.DefaultCellStyle.BackColor = Color.FromArgb(255, 235, 238);
-            }
-            else if (AppConstants.IsDatCoc(status))
-            {
-                row.DefaultCellStyle.BackColor = Color.FromArgb(255, 248, 225);
-            }
         }
 
         private void dgvPhong_CellClick(object? sender, DataGridViewCellEventArgs e)

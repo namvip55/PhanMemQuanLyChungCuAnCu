@@ -124,7 +124,6 @@ namespace AnCuManagement.GUI.Forms
             {
                 dgvHoaDon.Columns["TongTien"].HeaderText = "Tổng tiền (VNĐ)";
                 dgvHoaDon.Columns["TongTien"].DefaultCellStyle.Format = "#,##0 đ";
-                dgvHoaDon.Columns["TongTien"].DefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             }
             if (dgvHoaDon.Columns.Contains("DaThanhToan"))
             {
@@ -135,7 +134,6 @@ namespace AnCuManagement.GUI.Forms
             {
                 dgvHoaDon.Columns["ConNo"].HeaderText = "Còn nợ (VNĐ)";
                 dgvHoaDon.Columns["ConNo"].DefaultCellStyle.Format = "#,##0 đ";
-                dgvHoaDon.Columns["ConNo"].DefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             }
             if (dgvHoaDon.Columns.Contains("TrangThai")) dgvHoaDon.Columns["TrangThai"].HeaderText = "Trạng thái";
             if (dgvHoaDon.Columns.Contains("NgayLap"))
@@ -144,27 +142,6 @@ namespace AnCuManagement.GUI.Forms
                 dgvHoaDon.Columns["NgayLap"].DefaultCellStyle.Format = "dd/MM/yyyy";
             }
             if (dgvHoaDon.Columns.Contains("GhiChu")) dgvHoaDon.Columns["GhiChu"].HeaderText = "Ghi chú";
-        }
-
-        private void dgvHoaDon_RowPrePaint(object? sender, DataGridViewRowPrePaintEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.RowIndex >= dgvHoaDon.Rows.Count) return;
-
-            var row = dgvHoaDon.Rows[e.RowIndex];
-            string status = row.Cells["TrangThai"].Value?.ToString() ?? "";
-
-            if (status == AppConstants.TRANG_THAI_HOA_DON_DA_TT)
-            {
-                row.DefaultCellStyle.BackColor = Color.FromArgb(232, 245, 233); // Xanh lá
-            }
-            else if (status == AppConstants.TRANG_THAI_HOA_DON_QUA_HAN)
-            {
-                row.DefaultCellStyle.BackColor = Color.FromArgb(255, 235, 238); // Đỏ nhạt
-            }
-            else
-            {
-                row.DefaultCellStyle.BackColor = Color.FromArgb(255, 248, 225); // Vàng nhạt (Chưa TT)
-            }
         }
 
         private void dgvHoaDon_CellClick(object? sender, DataGridViewCellEventArgs e)
@@ -209,7 +186,6 @@ namespace AnCuManagement.GUI.Forms
                 {
                     dgvChiTiet.Columns["ThanhTien"].HeaderText = "Thành tiền (VNĐ)";
                     dgvChiTiet.Columns["ThanhTien"].DefaultCellStyle.Format = "#,##0 đ";
-                    dgvChiTiet.Columns["ThanhTien"].DefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
                 }
 
                 DataTable dtThanhToan = _bll.GetThanhToanTheoHoaDon(_selectedMaHoaDon);
@@ -225,7 +201,6 @@ namespace AnCuManagement.GUI.Forms
                 {
                     dgvLichSuThanhToan.Columns["SoTienTra"].HeaderText = "Số tiền nộp (VNĐ)";
                     dgvLichSuThanhToan.Columns["SoTienTra"].DefaultCellStyle.Format = "#,##0 đ";
-                    dgvLichSuThanhToan.Columns["SoTienTra"].DefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
                 }
                 if (dgvLichSuThanhToan.Columns.Contains("HinhThucThanhToan")) dgvLichSuThanhToan.Columns["HinhThucThanhToan"].HeaderText = "Hình thức";
                 if (dgvLichSuThanhToan.Columns.Contains("NguoiThu")) dgvLichSuThanhToan.Columns["NguoiThu"].HeaderText = "Người lập phiếu";
@@ -346,21 +321,15 @@ Người nộp tiền                                 Người lập phiếu thu
                 var pnlTopPrint = new Panel
                 {
                     Dock = DockStyle.Top,
-                    Height = 45,
-                    BackColor = System.Drawing.Color.FromArgb(245, 247, 250),
-                    Padding = new Padding(5)
+                    Height = 45
                 };
 
                 var btnPrint = new Button
                 {
-                    Text = "🖨 In / Lưu PDF",
-                    BackColor = System.Drawing.Color.FromArgb(0, 150, 136),
-                    ForeColor = System.Drawing.Color.White,
-                    Font = new System.Drawing.Font("Segoe UI", 9.5f, FontStyle.Bold),
-                    FlatStyle = FlatStyle.Flat,
+                    Text = "In / Lưu PDF",
+                    UseVisualStyleBackColor = true,
                     Size = new System.Drawing.Size(140, 32),
-                    Location = new System.Drawing.Point(10, 6),
-                    Cursor = Cursors.Hand
+                    Location = new System.Drawing.Point(10, 6)
                 };
 
                 btnPrint.Click += (s, ev) =>

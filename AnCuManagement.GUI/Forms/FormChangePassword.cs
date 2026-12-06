@@ -1,5 +1,4 @@
 using System;
-using System.Drawing;
 using System.Windows.Forms;
 using AnCuManagement.BLL;
 using AnCuManagement.DTO;
@@ -40,13 +39,11 @@ namespace AnCuManagement.GUI.Forms
                 }
                 else
                 {
-                    lblThongBao.ForeColor = Color.FromArgb(211, 47, 47);
                     lblThongBao.Text = message;
                 }
             }
             catch (Exception ex)
             {
-                lblThongBao.ForeColor = Color.FromArgb(211, 47, 47);
                 lblThongBao.Text = "Lỗi đổi mật khẩu: " + ex.Message;
             }
         }

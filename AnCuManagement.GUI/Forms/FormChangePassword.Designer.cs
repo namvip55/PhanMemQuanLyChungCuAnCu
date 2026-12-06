@@ -42,7 +42,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // pnlHeader
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(126)))));
             this.pnlHeader.Controls.Add(this.lblHeaderTitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
@@ -52,8 +51,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // lblHeaderTitle
             // 
-            this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblHeaderTitle.ForeColor = System.Drawing.Color.White;
             this.lblHeaderTitle.Location = new System.Drawing.Point(0, 15);
             this.lblHeaderTitle.Name = "lblHeaderTitle";
             this.lblHeaderTitle.Size = new System.Drawing.Size(434, 30);
@@ -64,7 +61,6 @@ namespace AnCuManagement.GUI.Forms
             // lblMatKhauCu
             // 
             this.lblMatKhauCu.AutoSize = true;
-            this.lblMatKhauCu.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.lblMatKhauCu.Location = new System.Drawing.Point(40, 80);
             this.lblMatKhauCu.Name = "lblMatKhauCu";
             this.lblMatKhauCu.Size = new System.Drawing.Size(112, 17);
@@ -73,7 +69,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // txtMatKhauCu
             // 
-            this.txtMatKhauCu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.txtMatKhauCu.Location = new System.Drawing.Point(40, 102);
             this.txtMatKhauCu.Name = "txtMatKhauCu";
             this.txtMatKhauCu.PasswordChar = '●';
@@ -83,7 +78,6 @@ namespace AnCuManagement.GUI.Forms
             // lblMatKhauMoi
             // 
             this.lblMatKhauMoi.AutoSize = true;
-            this.lblMatKhauMoi.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.lblMatKhauMoi.Location = new System.Drawing.Point(40, 140);
             this.lblMatKhauMoi.Name = "lblMatKhauMoi";
             this.lblMatKhauMoi.Size = new System.Drawing.Size(91, 17);
@@ -92,7 +86,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // txtMatKhauMoi
             // 
-            this.txtMatKhauMoi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.txtMatKhauMoi.Location = new System.Drawing.Point(40, 162);
             this.txtMatKhauMoi.Name = "txtMatKhauMoi";
             this.txtMatKhauMoi.PasswordChar = '●';
@@ -102,7 +95,6 @@ namespace AnCuManagement.GUI.Forms
             // lblXacNhan
             // 
             this.lblXacNhan.AutoSize = true;
-            this.lblXacNhan.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.lblXacNhan.Location = new System.Drawing.Point(40, 200);
             this.lblXacNhan.Name = "lblXacNhan";
             this.lblXacNhan.Size = new System.Drawing.Size(147, 17);
@@ -111,7 +103,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // txtXacNhan
             // 
-            this.txtXacNhan.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.txtXacNhan.Location = new System.Drawing.Point(40, 222);
             this.txtXacNhan.Name = "txtXacNhan";
             this.txtXacNhan.PasswordChar = '●';
@@ -120,38 +111,27 @@ namespace AnCuManagement.GUI.Forms
             // 
             // btnDoiMatKhau
             // 
-            this.btnDoiMatKhau.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(126)))));
-            this.btnDoiMatKhau.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDoiMatKhau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDoiMatKhau.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnDoiMatKhau.ForeColor = System.Drawing.Color.White;
             this.btnDoiMatKhau.Location = new System.Drawing.Point(40, 265);
             this.btnDoiMatKhau.Name = "btnDoiMatKhau";
             this.btnDoiMatKhau.Size = new System.Drawing.Size(220, 35);
             this.btnDoiMatKhau.TabIndex = 7;
             this.btnDoiMatKhau.Text = "XÁC NHẬN ĐỔI MẬT KHẨU";
-            this.btnDoiMatKhau.UseVisualStyleBackColor = false;
+            this.btnDoiMatKhau.UseVisualStyleBackColor = true;
             this.btnDoiMatKhau.Click += new System.EventHandler(this.btnDoiMatKhau_Click);
             // 
             // btnHuy
             // 
-            this.btnHuy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(238)))), ((int)(((byte)(238)))));
-            this.btnHuy.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnHuy.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnHuy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHuy.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnHuy.Location = new System.Drawing.Point(270, 265);
             this.btnHuy.Name = "btnHuy";
             this.btnHuy.Size = new System.Drawing.Size(120, 35);
             this.btnHuy.TabIndex = 8;
             this.btnHuy.Text = "Đóng";
-            this.btnHuy.UseVisualStyleBackColor = false;
+            this.btnHuy.UseVisualStyleBackColor = true;
             this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
             // 
             // lblThongBao
             // 
-            this.lblThongBao.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblThongBao.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(47)))), ((int)(((byte)(47)))));
             this.lblThongBao.Location = new System.Drawing.Point(40, 310);
             this.lblThongBao.Name = "lblThongBao";
             this.lblThongBao.Size = new System.Drawing.Size(350, 20);
@@ -163,7 +143,6 @@ namespace AnCuManagement.GUI.Forms
             this.AcceptButton = this.btnDoiMatKhau;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnHuy;
             this.ClientSize = new System.Drawing.Size(434, 340);
             this.Controls.Add(this.lblThongBao);

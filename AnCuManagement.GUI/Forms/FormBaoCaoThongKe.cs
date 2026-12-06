@@ -158,11 +158,10 @@ namespace AnCuManagement.GUI.Forms
                 int w = pnlChart.ClientSize.Width;
                 int h = pnlChart.ClientSize.Height;
 
-                using var bgBrush = new SolidBrush(Color.White);
-                g.FillRectangle(bgBrush, 0, 0, w, h);
+                g.Clear(pnlChart.BackColor);
 
-                using var titleFont = new Font("Segoe UI", 10.5f, FontStyle.Bold);
-                using var textBrush = new SolidBrush(Color.FromArgb(33, 33, 33));
+                var titleFont = pnlChart.Font;
+                var textBrush = SystemBrushes.ControlText;
                 int selectedYear = (int)(nudNamDT?.Value ?? DateTime.Now.Year);
                 g.DrawString($"Biểu đồ doanh thu 12 tháng (Năm {selectedYear})", titleFont, textBrush, 15, 10);
 
@@ -176,7 +175,7 @@ namespace AnCuManagement.GUI.Forms
 
                 if (plotW <= 50 || plotH <= 50) return;
 
-                using var axisPen = new Pen(Color.FromArgb(200, 200, 200), 1);
+                var axisPen = SystemPens.ControlDark;
                 g.DrawLine(axisPen, marginL, marginT + plotH, marginL + plotW, marginT + plotH);
                 g.DrawLine(axisPen, marginL, marginT, marginL, marginT + plotH);
 
@@ -205,9 +204,9 @@ namespace AnCuManagement.GUI.Forms
                 if (maxRev <= 0) maxRev = 50_000_000m;
                 else maxRev = Math.Ceiling(maxRev / 10_000_000m) * 10_000_000m;
 
-                using var tickFont = new Font("Segoe UI", 8f);
-                using var tickBrush = new SolidBrush(Color.FromArgb(120, 120, 120));
-                using var gridPen = new Pen(Color.FromArgb(240, 240, 240), 1) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dash };
+                var tickFont = pnlChart.Font;
+                var tickBrush = SystemBrushes.ControlText;
+                using var gridPen = new Pen(SystemColors.ControlDark, 1) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dash };
 
                 for (int i = 0; i <= 4; i++)
                 {
@@ -224,11 +223,8 @@ namespace AnCuManagement.GUI.Forms
                 float barSlotW = (float)plotW / 12f;
                 float barWidth = Math.Max(12, barSlotW * 0.6f);
 
-                using var barBrush = new SolidBrush(Color.FromArgb(30, 136, 229));
-                using var barHighlightBrush = new SolidBrush(Color.FromArgb(46, 125, 50));
-                using var valFont = new Font("Segoe UI", 7.5f, FontStyle.Regular);
-
-                int currentMonth = DateTime.Now.Month;
+                var barBrush = SystemBrushes.ControlDark;
+                var valFont = pnlChart.Font;
 
                 for (int i = 0; i < 12; i++)
                 {
@@ -236,8 +232,8 @@ namespace AnCuManagement.GUI.Forms
                     float barH = (float)((double)revenues[i] / (double)maxRev * plotH);
                     float barY = marginT + plotH - barH;
 
-                    var brush = (i + 1 == currentMonth) ? barHighlightBrush : barBrush;
-                    g.FillRectangle(brush, barX, barY, barWidth, barH);
+                    g.FillRectangle(barBrush, barX, barY, barWidth, barH);
+                    g.DrawRectangle(SystemPens.ControlText, barX, barY, barWidth, barH);
 
                     string monthLabel = $"T{i + 1}";
                     var sizeM = g.MeasureString(monthLabel, tickFont);

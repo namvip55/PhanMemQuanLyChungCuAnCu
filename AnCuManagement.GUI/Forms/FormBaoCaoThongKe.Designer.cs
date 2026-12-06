@@ -131,7 +131,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // pnlHeader
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(126)))));
             this.pnlHeader.Controls.Add(this.lblHeader);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
@@ -142,8 +141,6 @@ namespace AnCuManagement.GUI.Forms
             // lblHeader
             // 
             this.lblHeader.AutoSize = true;
-            this.lblHeader.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblHeader.ForeColor = System.Drawing.Color.White;
             this.lblHeader.Location = new System.Drawing.Point(12, 11);
             this.lblHeader.Name = "lblHeader";
             this.lblHeader.Size = new System.Drawing.Size(785, 25);
@@ -157,7 +154,6 @@ namespace AnCuManagement.GUI.Forms
             this.tabReports.Controls.Add(this.tabCongNo);
             this.tabReports.Controls.Add(this.tabPhongKhach);
             this.tabReports.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabReports.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.tabReports.Location = new System.Drawing.Point(0, 48);
             this.tabReports.Name = "tabReports";
             this.tabReports.SelectedIndex = 0;
@@ -166,7 +162,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // tabDashboard
             // 
-            this.tabDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabDashboard.Controls.Add(this.btnLamMoiDashboard);
             this.tabDashboard.Controls.Add(this.grpDoanhThuNam);
             this.tabDashboard.Controls.Add(this.cardKhachThue);
@@ -178,22 +173,17 @@ namespace AnCuManagement.GUI.Forms
             this.tabDashboard.Padding = new System.Windows.Forms.Padding(12);
             this.tabDashboard.Size = new System.Drawing.Size(1192, 532);
             this.tabDashboard.TabIndex = 0;
-            this.tabDashboard.Text = "📊 Dashboard Tổng quan";
+            this.tabDashboard.Text = "Dashboard Tổng quan";
             // 
             // btnLamMoiDashboard
             // 
             this.btnLamMoiDashboard.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLamMoiDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(136)))), ((int)(((byte)(229)))));
-            this.btnLamMoiDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLamMoiDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLamMoiDashboard.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnLamMoiDashboard.ForeColor = System.Drawing.Color.White;
             this.btnLamMoiDashboard.Location = new System.Drawing.Point(1020, 136);
             this.btnLamMoiDashboard.Name = "btnLamMoiDashboard";
             this.btnLamMoiDashboard.Size = new System.Drawing.Size(160, 32);
             this.btnLamMoiDashboard.TabIndex = 5;
-            this.btnLamMoiDashboard.Text = "🔄 Làm mới số liệu";
-            this.btnLamMoiDashboard.UseVisualStyleBackColor = false;
+            this.btnLamMoiDashboard.Text = "Làm mới số liệu";
+            this.btnLamMoiDashboard.UseVisualStyleBackColor = true;
             this.btnLamMoiDashboard.Click += new System.EventHandler(this.btnLamMoiDashboard_Click);
             // 
             // grpDoanhThuNam
@@ -202,7 +192,6 @@ namespace AnCuManagement.GUI.Forms
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpDoanhThuNam.Controls.Add(this.splitDashboard);
-            this.grpDoanhThuNam.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.grpDoanhThuNam.Location = new System.Drawing.Point(12, 175);
             this.grpDoanhThuNam.Name = "grpDoanhThuNam";
             this.grpDoanhThuNam.Size = new System.Drawing.Size(1168, 345);
@@ -224,7 +213,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // pnlChart
             // 
-            this.pnlChart.BackColor = System.Drawing.Color.White;
             this.pnlChart.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlChart.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlChart.Location = new System.Drawing.Point(0, 0);
@@ -238,7 +226,6 @@ namespace AnCuManagement.GUI.Forms
             this.dgvDoanhThuNam.AllowUserToAddRows = false;
             this.dgvDoanhThuNam.AllowUserToDeleteRows = false;
             this.dgvDoanhThuNam.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvDoanhThuNam.BackgroundColor = System.Drawing.Color.White;
             this.dgvDoanhThuNam.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDoanhThuNam.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvDoanhThuNam.Location = new System.Drawing.Point(0, 0);
@@ -250,8 +237,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // cardKhachThue
             // 
-            this.cardKhachThue.AccentColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(124)))), ((int)(((byte)(0)))));
-            this.cardKhachThue.BackColor = System.Drawing.Color.White;
             this.cardKhachThue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cardKhachThue.Location = new System.Drawing.Point(888, 12);
             this.cardKhachThue.Name = "cardKhachThue";
@@ -260,12 +245,9 @@ namespace AnCuManagement.GUI.Forms
             this.cardKhachThue.TabIndex = 3;
             this.cardKhachThue.Title = "TỔNG CƯ DÂN";
             this.cardKhachThue.Value = "120 người";
-            this.cardKhachThue.ValueColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(81)))), ((int)(((byte)(0)))));
             // 
             // cardCongNo
             // 
-            this.cardCongNo.AccentColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(47)))), ((int)(((byte)(47)))));
-            this.cardCongNo.BackColor = System.Drawing.Color.White;
             this.cardCongNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cardCongNo.Location = new System.Drawing.Point(596, 12);
             this.cardCongNo.Name = "cardCongNo";
@@ -274,12 +256,9 @@ namespace AnCuManagement.GUI.Forms
             this.cardCongNo.TabIndex = 2;
             this.cardCongNo.Title = "TỔNG CÔNG NỢ";
             this.cardCongNo.Value = "0 đ";
-            this.cardCongNo.ValueColor = System.Drawing.Color.FromArgb(((int)(((byte)(198)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             // 
             // cardDoanhThu
             // 
-            this.cardDoanhThu.AccentColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(118)))), ((int)(((byte)(210)))));
-            this.cardDoanhThu.BackColor = System.Drawing.Color.White;
             this.cardDoanhThu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cardDoanhThu.Location = new System.Drawing.Point(304, 12);
             this.cardDoanhThu.Name = "cardDoanhThu";
@@ -288,12 +267,9 @@ namespace AnCuManagement.GUI.Forms
             this.cardDoanhThu.TabIndex = 1;
             this.cardDoanhThu.Title = "DOANH THU THÁNG";
             this.cardDoanhThu.Value = "0 đ";
-            this.cardDoanhThu.ValueColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             // 
             // cardTyLeLapDay
             // 
-            this.cardTyLeLapDay.AccentColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
-            this.cardTyLeLapDay.BackColor = System.Drawing.Color.White;
             this.cardTyLeLapDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cardTyLeLapDay.Location = new System.Drawing.Point(12, 12);
             this.cardTyLeLapDay.Name = "cardTyLeLapDay";
@@ -302,11 +278,9 @@ namespace AnCuManagement.GUI.Forms
             this.cardTyLeLapDay.TabIndex = 0;
             this.cardTyLeLapDay.Title = "TỶ LỆ LẤP ĐẦY";
             this.cardTyLeLapDay.Value = "0%";
-            this.cardTyLeLapDay.ValueColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
             // 
             // tabDoanhThu
             // 
-            this.tabDoanhThu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabDoanhThu.Controls.Add(this.dgvDoanhThu);
             this.tabDoanhThu.Controls.Add(this.pnlFilterDT);
             this.tabDoanhThu.Location = new System.Drawing.Point(4, 26);
@@ -314,14 +288,13 @@ namespace AnCuManagement.GUI.Forms
             this.tabDoanhThu.Padding = new System.Windows.Forms.Padding(10);
             this.tabDoanhThu.Size = new System.Drawing.Size(1192, 532);
             this.tabDoanhThu.TabIndex = 1;
-            this.tabDoanhThu.Text = "💰 Báo cáo Doanh thu";
+            this.tabDoanhThu.Text = "Báo cáo Doanh thu";
             // 
             // dgvDoanhThu
             // 
             this.dgvDoanhThu.AllowUserToAddRows = false;
             this.dgvDoanhThu.AllowUserToDeleteRows = false;
             this.dgvDoanhThu.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvDoanhThu.BackgroundColor = System.Drawing.Color.White;
             this.dgvDoanhThu.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDoanhThu.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvDoanhThu.Location = new System.Drawing.Point(10, 60);
@@ -350,8 +323,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.lblTongDoanhThu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTongDoanhThu.AutoSize = true;
-            this.lblTongDoanhThu.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblTongDoanhThu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(126)))));
             this.lblTongDoanhThu.Location = new System.Drawing.Point(820, 14);
             this.lblTongDoanhThu.Name = "lblTongDoanhThu";
             this.lblTongDoanhThu.Size = new System.Drawing.Size(148, 20);
@@ -360,32 +331,22 @@ namespace AnCuManagement.GUI.Forms
             // 
             // btnXuatExcelDT
             // 
-            this.btnXuatExcelDT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
-            this.btnXuatExcelDT.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXuatExcelDT.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXuatExcelDT.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnXuatExcelDT.ForeColor = System.Drawing.Color.White;
             this.btnXuatExcelDT.Location = new System.Drawing.Point(440, 9);
             this.btnXuatExcelDT.Name = "btnXuatExcelDT";
             this.btnXuatExcelDT.Size = new System.Drawing.Size(150, 32);
             this.btnXuatExcelDT.TabIndex = 5;
-            this.btnXuatExcelDT.Text = "📥 Xuất Excel (UC8.5)";
-            this.btnXuatExcelDT.UseVisualStyleBackColor = false;
+            this.btnXuatExcelDT.Text = "Xuất Excel (UC8.5)";
+            this.btnXuatExcelDT.UseVisualStyleBackColor = true;
             this.btnXuatExcelDT.Click += new System.EventHandler(this.btnXuatExcelDT_Click);
             // 
             // btnXemDT
             // 
-            this.btnXemDT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(118)))), ((int)(((byte)(210)))));
-            this.btnXemDT.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXemDT.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXemDT.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnXemDT.ForeColor = System.Drawing.Color.White;
             this.btnXemDT.Location = new System.Drawing.Point(300, 9);
             this.btnXemDT.Name = "btnXemDT";
             this.btnXemDT.Size = new System.Drawing.Size(130, 32);
             this.btnXemDT.TabIndex = 4;
-            this.btnXemDT.Text = "🔍 Xem báo cáo";
-            this.btnXemDT.UseVisualStyleBackColor = false;
+            this.btnXemDT.Text = "Xem báo cáo";
+            this.btnXemDT.UseVisualStyleBackColor = true;
             this.btnXemDT.Click += new System.EventHandler(this.btnXemDT_Click);
             // 
             // nudNamDT
@@ -452,7 +413,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // tabCongNo
             // 
-            this.tabCongNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabCongNo.Controls.Add(this.dgvCongNo);
             this.tabCongNo.Controls.Add(this.pnlFilterCN);
             this.tabCongNo.Location = new System.Drawing.Point(4, 26);
@@ -460,14 +420,13 @@ namespace AnCuManagement.GUI.Forms
             this.tabCongNo.Padding = new System.Windows.Forms.Padding(10);
             this.tabCongNo.Size = new System.Drawing.Size(1192, 532);
             this.tabCongNo.TabIndex = 2;
-            this.tabCongNo.Text = "⚠️ Báo cáo Công nợ";
+            this.tabCongNo.Text = "Báo cáo Công nợ";
             // 
             // dgvCongNo
             // 
             this.dgvCongNo.AllowUserToAddRows = false;
             this.dgvCongNo.AllowUserToDeleteRows = false;
             this.dgvCongNo.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvCongNo.BackgroundColor = System.Drawing.Color.White;
             this.dgvCongNo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCongNo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvCongNo.Location = new System.Drawing.Point(10, 60);
@@ -493,32 +452,22 @@ namespace AnCuManagement.GUI.Forms
             // 
             // btnXuatExcelCN
             // 
-            this.btnXuatExcelCN.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
-            this.btnXuatExcelCN.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXuatExcelCN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXuatExcelCN.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnXuatExcelCN.ForeColor = System.Drawing.Color.White;
             this.btnXuatExcelCN.Location = new System.Drawing.Point(440, 9);
             this.btnXuatExcelCN.Name = "btnXuatExcelCN";
             this.btnXuatExcelCN.Size = new System.Drawing.Size(150, 32);
             this.btnXuatExcelCN.TabIndex = 5;
-            this.btnXuatExcelCN.Text = "📥 Xuất Excel (UC8.5)";
-            this.btnXuatExcelCN.UseVisualStyleBackColor = false;
+            this.btnXuatExcelCN.Text = "Xuất Excel (UC8.5)";
+            this.btnXuatExcelCN.UseVisualStyleBackColor = true;
             this.btnXuatExcelCN.Click += new System.EventHandler(this.btnXuatExcelCN_Click);
             // 
             // btnXemCN
             // 
-            this.btnXemCN.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(198)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.btnXemCN.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXemCN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXemCN.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnXemCN.ForeColor = System.Drawing.Color.White;
             this.btnXemCN.Location = new System.Drawing.Point(300, 9);
             this.btnXemCN.Name = "btnXemCN";
             this.btnXemCN.Size = new System.Drawing.Size(130, 32);
             this.btnXemCN.TabIndex = 4;
-            this.btnXemCN.Text = "🔍 Xem công nợ";
-            this.btnXemCN.UseVisualStyleBackColor = false;
+            this.btnXemCN.Text = "Xem công nợ";
+            this.btnXemCN.UseVisualStyleBackColor = true;
             this.btnXemCN.Click += new System.EventHandler(this.btnXemCN_Click);
             // 
             // nudNamCN
@@ -585,14 +534,13 @@ namespace AnCuManagement.GUI.Forms
             // 
             // tabPhongKhach
             // 
-            this.tabPhongKhach.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabPhongKhach.Controls.Add(this.splitPhongKhach);
             this.tabPhongKhach.Location = new System.Drawing.Point(4, 26);
             this.tabPhongKhach.Name = "tabPhongKhach";
             this.tabPhongKhach.Padding = new System.Windows.Forms.Padding(10);
             this.tabPhongKhach.Size = new System.Drawing.Size(1192, 532);
             this.tabPhongKhach.TabIndex = 3;
-            this.tabPhongKhach.Text = "🏢 Tình trạng phòng & Khách thuê";
+            this.tabPhongKhach.Text = "Tình trạng phòng & Khách thuê";
             // 
             // splitPhongKhach
             // 
@@ -616,7 +564,6 @@ namespace AnCuManagement.GUI.Forms
             this.grpPhong.Controls.Add(this.btnXuatExcelPhong);
             this.grpPhong.Controls.Add(this.dgvPhong);
             this.grpPhong.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpPhong.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.grpPhong.Location = new System.Drawing.Point(0, 0);
             this.grpPhong.Name = "grpPhong";
             this.grpPhong.Size = new System.Drawing.Size(580, 512);
@@ -627,17 +574,12 @@ namespace AnCuManagement.GUI.Forms
             // btnXuatExcelPhong
             // 
             this.btnXuatExcelPhong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnXuatExcelPhong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
-            this.btnXuatExcelPhong.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXuatExcelPhong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXuatExcelPhong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnXuatExcelPhong.ForeColor = System.Drawing.Color.White;
             this.btnXuatExcelPhong.Location = new System.Drawing.Point(420, 475);
             this.btnXuatExcelPhong.Name = "btnXuatExcelPhong";
             this.btnXuatExcelPhong.Size = new System.Drawing.Size(150, 30);
             this.btnXuatExcelPhong.TabIndex = 1;
-            this.btnXuatExcelPhong.Text = "📥 Xuất Excel phòng";
-            this.btnXuatExcelPhong.UseVisualStyleBackColor = false;
+            this.btnXuatExcelPhong.Text = "Xuất Excel phòng";
+            this.btnXuatExcelPhong.UseVisualStyleBackColor = true;
             this.btnXuatExcelPhong.Click += new System.EventHandler(this.btnXuatExcelPhong_Click);
             // 
             // dgvPhong
@@ -648,7 +590,6 @@ namespace AnCuManagement.GUI.Forms
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvPhong.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvPhong.BackgroundColor = System.Drawing.Color.White;
             this.dgvPhong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvPhong.Location = new System.Drawing.Point(6, 24);
             this.dgvPhong.Name = "dgvPhong";
@@ -662,7 +603,6 @@ namespace AnCuManagement.GUI.Forms
             this.grpKhach.Controls.Add(this.btnXuatExcelKhach);
             this.grpKhach.Controls.Add(this.dgvKhach);
             this.grpKhach.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpKhach.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.grpKhach.Location = new System.Drawing.Point(0, 0);
             this.grpKhach.Name = "grpKhach";
             this.grpKhach.Size = new System.Drawing.Size(588, 512);
@@ -673,17 +613,12 @@ namespace AnCuManagement.GUI.Forms
             // btnXuatExcelKhach
             // 
             this.btnXuatExcelKhach.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnXuatExcelKhach.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(125)))), ((int)(((byte)(50)))));
-            this.btnXuatExcelKhach.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXuatExcelKhach.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXuatExcelKhach.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnXuatExcelKhach.ForeColor = System.Drawing.Color.White;
             this.btnXuatExcelKhach.Location = new System.Drawing.Point(428, 475);
             this.btnXuatExcelKhach.Name = "btnXuatExcelKhach";
             this.btnXuatExcelKhach.Size = new System.Drawing.Size(150, 30);
             this.btnXuatExcelKhach.TabIndex = 2;
-            this.btnXuatExcelKhach.Text = "📥 Xuất Excel khách";
-            this.btnXuatExcelKhach.UseVisualStyleBackColor = false;
+            this.btnXuatExcelKhach.Text = "Xuất Excel khách";
+            this.btnXuatExcelKhach.UseVisualStyleBackColor = true;
             this.btnXuatExcelKhach.Click += new System.EventHandler(this.btnXuatExcelKhach_Click);
             // 
             // dgvKhach
@@ -694,7 +629,6 @@ namespace AnCuManagement.GUI.Forms
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvKhach.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvKhach.BackgroundColor = System.Drawing.Color.White;
             this.dgvKhach.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvKhach.Location = new System.Drawing.Point(6, 24);
             this.dgvKhach.Name = "dgvKhach";
@@ -707,7 +641,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.ClientSize = new System.Drawing.Size(1200, 610);
             this.Controls.Add(this.tabReports);
             this.Controls.Add(this.pnlHeader);

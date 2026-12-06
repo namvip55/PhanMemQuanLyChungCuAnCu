@@ -122,14 +122,12 @@ namespace AnCuManagement.GUI.Forms
             if (dgvChiSo.Columns.Contains("DienTieuThu"))
             {
                 dgvChiSo.Columns["DienTieuThu"].HeaderText = "Điện dùng (kWh)";
-                dgvChiSo.Columns["DienTieuThu"].DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             }
             if (dgvChiSo.Columns.Contains("ChiSoNuocCu")) dgvChiSo.Columns["ChiSoNuocCu"].HeaderText = "Nước cũ";
             if (dgvChiSo.Columns.Contains("ChiSoNuocMoi")) dgvChiSo.Columns["ChiSoNuocMoi"].HeaderText = "Nước mới";
             if (dgvChiSo.Columns.Contains("NuocTieuThu"))
             {
                 dgvChiSo.Columns["NuocTieuThu"].HeaderText = "Nước dùng (m³)";
-                dgvChiSo.Columns["NuocTieuThu"].DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             }
             if (dgvChiSo.Columns.Contains("NgayGhi"))
             {

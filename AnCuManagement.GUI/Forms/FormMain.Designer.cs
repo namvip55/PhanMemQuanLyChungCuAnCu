@@ -76,8 +76,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // menuStrip1
             // 
-            this.menuStrip1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(126)))));
-            this.menuStrip1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuHeThong,
@@ -100,7 +98,6 @@ namespace AnCuManagement.GUI.Forms
             this.mnuDoiMatKhau,
             this.toolStripSeparator1,
             this.mnuDangXuat});
-            this.mnuHeThong.ForeColor = System.Drawing.Color.White;
             this.mnuHeThong.Name = "mnuHeThong";
             this.mnuHeThong.Size = new System.Drawing.Size(79, 29);
             this.mnuHeThong.Text = "Hệ thống";
@@ -129,7 +126,6 @@ namespace AnCuManagement.GUI.Forms
             this.mnuQuanLyPhong.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuDanhSachPhong,
             this.mnuThietBiPhong});
-            this.mnuQuanLyPhong.ForeColor = System.Drawing.Color.White;
             this.mnuQuanLyPhong.Name = "mnuQuanLyPhong";
             this.mnuQuanLyPhong.Size = new System.Drawing.Size(115, 29);
             this.mnuQuanLyPhong.Text = "Quản lý phòng";
@@ -152,7 +148,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.mnuQuanLyKhach.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuKhachThue});
-            this.mnuQuanLyKhach.ForeColor = System.Drawing.Color.White;
             this.mnuQuanLyKhach.Name = "mnuQuanLyKhach";
             this.mnuQuanLyKhach.Size = new System.Drawing.Size(142, 29);
             this.mnuQuanLyKhach.Text = "Quản lý khách thuê";
@@ -168,7 +163,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.mnuHopDong.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuDanhSachHopDong});
-            this.mnuHopDong.ForeColor = System.Drawing.Color.White;
             this.mnuHopDong.Name = "mnuHopDong";
             this.mnuHopDong.Size = new System.Drawing.Size(83, 29);
             this.mnuHopDong.Text = "Hợp đồng";
@@ -185,7 +179,6 @@ namespace AnCuManagement.GUI.Forms
             this.mnuDienNuocDichVu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuChiSoDienNuoc,
             this.mnuDichVu});
-            this.mnuDienNuocDichVu.ForeColor = System.Drawing.Color.White;
             this.mnuDienNuocDichVu.Name = "mnuDienNuocDichVu";
             this.mnuDienNuocDichVu.Size = new System.Drawing.Size(140, 29);
             this.mnuDienNuocDichVu.Text = "Điện nước & Dịch vụ";
@@ -208,7 +201,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.mnuHoaDonThanhToan.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuHoaDon});
-            this.mnuHoaDonThanhToan.ForeColor = System.Drawing.Color.White;
             this.mnuHoaDonThanhToan.Name = "mnuHoaDonThanhToan";
             this.mnuHoaDonThanhToan.Size = new System.Drawing.Size(155, 29);
             this.mnuHoaDonThanhToan.Text = "Hóa đơn & Thanh toán";
@@ -224,7 +216,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.mnuYeuCauThongBao.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuYeuCau});
-            this.mnuYeuCauThongBao.ForeColor = System.Drawing.Color.White;
             this.mnuYeuCauThongBao.Name = "mnuYeuCauThongBao";
             this.mnuYeuCauThongBao.Size = new System.Drawing.Size(144, 29);
             this.mnuYeuCauThongBao.Text = "Yêu cầu & Thông báo";
@@ -240,7 +231,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.mnuBaoCaoThongKe.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuBaoCao});
-            this.mnuBaoCaoThongKe.ForeColor = System.Drawing.Color.White;
             this.mnuBaoCaoThongKe.Name = "mnuBaoCaoThongKe";
             this.mnuBaoCaoThongKe.Size = new System.Drawing.Size(132, 29);
             this.mnuBaoCaoThongKe.Text = "Báo cáo thống kê";
@@ -254,8 +244,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // statusStrip1
             // 
-            this.statusStrip1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(238)))), ((int)(((byte)(238)))));
-            this.statusStrip1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.lblNguoiDung,
@@ -269,15 +257,12 @@ namespace AnCuManagement.GUI.Forms
             // 
             // lblNguoiDung
             // 
-            this.lblNguoiDung.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblNguoiDung.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(126)))));
             this.lblNguoiDung.Name = "lblNguoiDung";
             this.lblNguoiDung.Size = new System.Drawing.Size(160, 21);
             this.lblNguoiDung.Text = "Người dùng: Admin";
             // 
             // lblVaiTro
             // 
-            this.lblVaiTro.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             this.lblVaiTro.Name = "lblVaiTro";
             this.lblVaiTro.Size = new System.Drawing.Size(140, 21);
             this.lblVaiTro.Text = "Vai trò: Chủ chung cư";
@@ -292,7 +277,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             // pnlContent
             // 
-            this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContent.Location = new System.Drawing.Point(0, 33);
             this.pnlContent.Name = "pnlContent";

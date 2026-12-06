@@ -26,18 +26,7 @@ namespace AnCuManagement.GUI.UserControls
         public string Value
         {
             get => lblValue.Text;
-            set
-            {
-                lblValue.Text = value;
-                if (!string.IsNullOrEmpty(value) && value.Length > 11)
-                {
-                    lblValue.Font = new Font("Segoe UI", 13.5F, FontStyle.Bold);
-                }
-                else
-                {
-                    lblValue.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-                }
-            }
+            set => lblValue.Text = value;
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -51,14 +40,14 @@ namespace AnCuManagement.GUI.UserControls
         public Color AccentColor
         {
             get => pnlAccent.BackColor;
-            set => pnlAccent.BackColor = value;
+            set { }
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color ValueColor
         {
             get => lblValue.ForeColor;
-            set => lblValue.ForeColor = value;
+            set { }
         }
     }
 }
