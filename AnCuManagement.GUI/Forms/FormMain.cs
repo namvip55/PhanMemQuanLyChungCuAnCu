@@ -30,6 +30,9 @@ namespace AnCuManagement.GUI.Forms
             // Phân quyền hiển thị Menu theo 3 vai trò
             PhanQuyenMenu();
 
+            // Chuẩn hóa giao diện đơn sắc (không màu sắc, phân tách rõ menu & trạng thái)
+            UiPolishHelper.StyleMainShell(menuStrip1, statusStrip1);
+
             // Mở màn hình mặc định theo vai trò
             if (_currentUser.QuyenHan == AppConstants.QUYEN_CHU_NHA)
             {
@@ -102,11 +105,28 @@ namespace AnCuManagement.GUI.Forms
             childForm.TopLevel = false;
             childForm.FormBorderStyle = FormBorderStyle.None;
             childForm.Dock = DockStyle.Fill;
+            UiPolishHelper.ApplyToChildForm(childForm);
+            UiPolishHelper.HighlightActiveMenu(menuStrip1, GetMenuItemForForm(childForm));
             pnlContent.Controls.Clear();
             pnlContent.Controls.Add(childForm);
             pnlContent.Tag = childForm;
             childForm.BringToFront();
             childForm.Show();
+        }
+
+        private ToolStripMenuItem? GetMenuItemForForm(Form childForm)
+        {
+            return childForm switch
+            {
+                FormPhong or FormThietBiPhong => mnuQuanLyPhong,
+                FormKhachThue => mnuQuanLyKhach,
+                FormHopDong => mnuHopDong,
+                FormChiSoDienNuoc or FormDichVu => mnuDienNuocDichVu,
+                FormHoaDonThanhToan => mnuHoaDonThanhToan,
+                FormYeuCauThongBao => mnuYeuCauThongBao,
+                FormBaoCaoThongKe => mnuBaoCaoThongKe,
+                _ => null
+            };
         }
 
         private void timerClock_Tick(object? sender, EventArgs e)

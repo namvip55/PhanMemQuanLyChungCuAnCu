@@ -58,6 +58,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblHeaderSubtitle.TabIndex = 1;
             this.lblHeaderSubtitle.Text = "Hệ thống Quản lý Vận hành & Cư dân Thông minh";
             this.lblHeaderSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblHeaderSubtitle.UseMnemonic = false;
             // 
             // lblHeaderTitle
             // 
