@@ -47,9 +47,11 @@ namespace AnCuManagement.GUI.Forms
         private System.Windows.Forms.SplitContainer splitPhongKhach;
         private System.Windows.Forms.GroupBox grpPhong;
         private System.Windows.Forms.DataGridView dgvPhong;
+        private System.Windows.Forms.Panel pnlBottomPhong;
         private System.Windows.Forms.Button btnXuatExcelPhong;
         private System.Windows.Forms.GroupBox grpKhach;
         private System.Windows.Forms.DataGridView dgvKhach;
+        private System.Windows.Forms.Panel pnlBottomKhach;
         private System.Windows.Forms.Button btnXuatExcelKhach;
 
         protected override void Dispose(bool disposing)
@@ -98,9 +100,11 @@ namespace AnCuManagement.GUI.Forms
             this.tabPhongKhach = new System.Windows.Forms.TabPage();
             this.splitPhongKhach = new System.Windows.Forms.SplitContainer();
             this.grpPhong = new System.Windows.Forms.GroupBox();
+            this.pnlBottomPhong = new System.Windows.Forms.Panel();
             this.btnXuatExcelPhong = new System.Windows.Forms.Button();
             this.dgvPhong = new System.Windows.Forms.DataGridView();
             this.grpKhach = new System.Windows.Forms.GroupBox();
+            this.pnlBottomKhach = new System.Windows.Forms.Panel();
             this.btnXuatExcelKhach = new System.Windows.Forms.Button();
             this.dgvKhach = new System.Windows.Forms.DataGridView();
             this.pnlHeader.SuspendLayout();
@@ -124,8 +128,10 @@ namespace AnCuManagement.GUI.Forms
             this.splitPhongKhach.Panel2.SuspendLayout();
             this.splitPhongKhach.SuspendLayout();
             this.grpPhong.SuspendLayout();
+            this.pnlBottomPhong.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPhong)).BeginInit();
             this.grpKhach.SuspendLayout();
+            this.pnlBottomKhach.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKhach)).BeginInit();
             this.SuspendLayout();
             // 
@@ -145,7 +151,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblHeader.Name = "lblHeader";
             this.lblHeader.Size = new System.Drawing.Size(785, 25);
             this.lblHeader.TabIndex = 0;
-            this.lblHeader.Text = "UC8: BÁO CÁO THỐNG KÊ TÀI CHÍNH, DOANH THU & TỶ LỆ LẤP ĐẦY PHÒNG CHUNG CƯ";
+            this.lblHeader.Text = "BÁO CÁO THỐNG KÊ TÀI CHÍNH, DOANH THU & TỶ LỆ LẤP ĐẦY PHÒNG CHUNG CƯ";
             // 
             // tabReports
             // 
@@ -335,7 +341,7 @@ namespace AnCuManagement.GUI.Forms
             this.btnXuatExcelDT.Name = "btnXuatExcelDT";
             this.btnXuatExcelDT.Size = new System.Drawing.Size(150, 32);
             this.btnXuatExcelDT.TabIndex = 5;
-            this.btnXuatExcelDT.Text = "Xuất Excel (UC8.5)";
+            this.btnXuatExcelDT.Text = "Xuất Excel";
             this.btnXuatExcelDT.UseVisualStyleBackColor = true;
             this.btnXuatExcelDT.Click += new System.EventHandler(this.btnXuatExcelDT_Click);
             // 
@@ -456,7 +462,7 @@ namespace AnCuManagement.GUI.Forms
             this.btnXuatExcelCN.Name = "btnXuatExcelCN";
             this.btnXuatExcelCN.Size = new System.Drawing.Size(150, 32);
             this.btnXuatExcelCN.TabIndex = 5;
-            this.btnXuatExcelCN.Text = "Xuất Excel (UC8.5)";
+            this.btnXuatExcelCN.Text = "Xuất Excel";
             this.btnXuatExcelCN.UseVisualStyleBackColor = true;
             this.btnXuatExcelCN.Click += new System.EventHandler(this.btnXuatExcelCN_Click);
             // 
@@ -561,22 +567,33 @@ namespace AnCuManagement.GUI.Forms
             // 
             // grpPhong
             // 
-            this.grpPhong.Controls.Add(this.btnXuatExcelPhong);
             this.grpPhong.Controls.Add(this.dgvPhong);
+            this.grpPhong.Controls.Add(this.pnlBottomPhong);
             this.grpPhong.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grpPhong.Location = new System.Drawing.Point(0, 0);
             this.grpPhong.Name = "grpPhong";
+            this.grpPhong.Padding = new System.Windows.Forms.Padding(6);
             this.grpPhong.Size = new System.Drawing.Size(580, 512);
             this.grpPhong.TabIndex = 0;
             this.grpPhong.TabStop = false;
-            this.grpPhong.Text = "Tình trạng phòng (UC8.2)";
+            this.grpPhong.Text = "Tình trạng phòng";
+            // 
+            // pnlBottomPhong
+            // 
+            this.pnlBottomPhong.Controls.Add(this.btnXuatExcelPhong);
+            this.pnlBottomPhong.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlBottomPhong.Location = new System.Drawing.Point(6, 468);
+            this.pnlBottomPhong.Name = "pnlBottomPhong";
+            this.pnlBottomPhong.Padding = new System.Windows.Forms.Padding(0, 6, 0, 0);
+            this.pnlBottomPhong.Size = new System.Drawing.Size(568, 38);
+            this.pnlBottomPhong.TabIndex = 1;
             // 
             // btnXuatExcelPhong
             // 
-            this.btnXuatExcelPhong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnXuatExcelPhong.Location = new System.Drawing.Point(420, 475);
+            this.btnXuatExcelPhong.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnXuatExcelPhong.Location = new System.Drawing.Point(418, 6);
             this.btnXuatExcelPhong.Name = "btnXuatExcelPhong";
-            this.btnXuatExcelPhong.Size = new System.Drawing.Size(150, 30);
+            this.btnXuatExcelPhong.Size = new System.Drawing.Size(180, 32);
             this.btnXuatExcelPhong.TabIndex = 1;
             this.btnXuatExcelPhong.Text = "Xuất Excel phòng";
             this.btnXuatExcelPhong.UseVisualStyleBackColor = true;
@@ -586,36 +603,45 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.dgvPhong.AllowUserToAddRows = false;
             this.dgvPhong.AllowUserToDeleteRows = false;
-            this.dgvPhong.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvPhong.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvPhong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvPhong.Location = new System.Drawing.Point(6, 24);
+            this.dgvPhong.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvPhong.Location = new System.Drawing.Point(6, 22);
             this.dgvPhong.Name = "dgvPhong";
             this.dgvPhong.ReadOnly = true;
             this.dgvPhong.RowHeadersVisible = false;
-            this.dgvPhong.Size = new System.Drawing.Size(568, 445);
+            this.dgvPhong.Size = new System.Drawing.Size(568, 446);
             this.dgvPhong.TabIndex = 0;
             // 
             // grpKhach
             // 
-            this.grpKhach.Controls.Add(this.btnXuatExcelKhach);
             this.grpKhach.Controls.Add(this.dgvKhach);
+            this.grpKhach.Controls.Add(this.pnlBottomKhach);
             this.grpKhach.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grpKhach.Location = new System.Drawing.Point(0, 0);
             this.grpKhach.Name = "grpKhach";
+            this.grpKhach.Padding = new System.Windows.Forms.Padding(6);
             this.grpKhach.Size = new System.Drawing.Size(588, 512);
             this.grpKhach.TabIndex = 1;
             this.grpKhach.TabStop = false;
-            this.grpKhach.Text = "Danh sách cư dân & Khách thuê (UC8.4)";
+            this.grpKhach.Text = "Danh sách cư dân & Khách thuê";
+            // 
+            // pnlBottomKhach
+            // 
+            this.pnlBottomKhach.Controls.Add(this.btnXuatExcelKhach);
+            this.pnlBottomKhach.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlBottomKhach.Location = new System.Drawing.Point(6, 468);
+            this.pnlBottomKhach.Name = "pnlBottomKhach";
+            this.pnlBottomKhach.Padding = new System.Windows.Forms.Padding(0, 6, 0, 0);
+            this.pnlBottomKhach.Size = new System.Drawing.Size(576, 38);
+            this.pnlBottomKhach.TabIndex = 1;
             // 
             // btnXuatExcelKhach
             // 
-            this.btnXuatExcelKhach.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnXuatExcelKhach.Location = new System.Drawing.Point(428, 475);
+            this.btnXuatExcelKhach.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnXuatExcelKhach.Location = new System.Drawing.Point(426, 6);
             this.btnXuatExcelKhach.Name = "btnXuatExcelKhach";
-            this.btnXuatExcelKhach.Size = new System.Drawing.Size(150, 30);
+            this.btnXuatExcelKhach.Size = new System.Drawing.Size(180, 32);
             this.btnXuatExcelKhach.TabIndex = 2;
             this.btnXuatExcelKhach.Text = "Xuất Excel khách";
             this.btnXuatExcelKhach.UseVisualStyleBackColor = true;
@@ -625,16 +651,14 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.dgvKhach.AllowUserToAddRows = false;
             this.dgvKhach.AllowUserToDeleteRows = false;
-            this.dgvKhach.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvKhach.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvKhach.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvKhach.Location = new System.Drawing.Point(6, 24);
+            this.dgvKhach.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvKhach.Location = new System.Drawing.Point(6, 22);
             this.dgvKhach.Name = "dgvKhach";
             this.dgvKhach.ReadOnly = true;
             this.dgvKhach.RowHeadersVisible = false;
-            this.dgvKhach.Size = new System.Drawing.Size(576, 445);
+            this.dgvKhach.Size = new System.Drawing.Size(576, 446);
             this.dgvKhach.TabIndex = 0;
             // 
             // FormBaoCaoThongKe
@@ -665,15 +689,17 @@ namespace AnCuManagement.GUI.Forms
             this.pnlFilterCN.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudNamCN)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudThangCN)).EndInit();
-            this.tabPhongKhach.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPhong)).EndInit();
+            this.pnlBottomPhong.ResumeLayout(false);
+            this.grpPhong.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvKhach)).EndInit();
+            this.pnlBottomKhach.ResumeLayout(false);
+            this.grpKhach.ResumeLayout(false);
             this.splitPhongKhach.Panel1.ResumeLayout(false);
             this.splitPhongKhach.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitPhongKhach)).EndInit();
             this.splitPhongKhach.ResumeLayout(false);
-            this.grpPhong.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvPhong)).EndInit();
-            this.grpKhach.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvKhach)).EndInit();
+            this.tabPhongKhach.ResumeLayout(false);
             this.ResumeLayout(false);
         }
     }

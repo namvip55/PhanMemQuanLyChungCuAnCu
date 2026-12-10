@@ -103,7 +103,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(534, 25);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "UC3: QUẢN LÝ HỒ SƠ KHÁCH THUÊ & XÁC THỰC CCCD 12 SỐ";
+            this.lblTitle.Text = "QUẢN LÝ HỒ SƠ KHÁCH THUÊ & XÁC THỰC CCCD 12 SỐ";
             // 
             // grpThongTin
             // 
@@ -370,7 +370,7 @@ namespace AnCuManagement.GUI.Forms
             this.grpTimKiem.Size = new System.Drawing.Size(1176, 65);
             this.grpTimKiem.TabIndex = 2;
             this.grpTimKiem.TabStop = false;
-            this.grpTimKiem.Text = "Tra cứu & Tìm kiếm hồ sơ cư dân (UC3.1 - Theo Tên, CCCD, SĐT, Phòng)";
+            this.grpTimKiem.Text = "Tra cứu & Tìm kiếm hồ sơ cư dân (Theo Tên, CCCD, SĐT, Phòng)";
             // 
             // btnTatCa
             // 

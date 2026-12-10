@@ -105,7 +105,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(564, 25);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "UC5: GHI CHỐT CHỈ SỐ CÔNG TƠ ĐIỆN NƯỚC (NGÀY 29-30 HÀNG THÁNG)";
+            this.lblTitle.Text = "GHI CHỐT CHỈ SỐ CÔNG TƠ ĐIỆN NƯỚC (NGÀY 29-30 HÀNG THÁNG)";
             // 
             // grpGhiChiSo
             // 

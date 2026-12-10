@@ -118,7 +118,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(655, 25);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "UC7: TIẾP NHẬN XỬ LÝ SỰ CỐ BÁO HỎNG & ĐĂNG THÔNG BÁO TÒA NHÀ";
+            this.lblTitle.Text = "TIẾP NHẬN XỬ LÝ SỰ CỐ BÁO HỎNG & ĐĂNG THÔNG BÁO TÒA NHÀ";
             // 
             // tabControl1
             // 
@@ -142,7 +142,7 @@ namespace AnCuManagement.GUI.Forms
             this.tabYeuCau.Padding = new System.Windows.Forms.Padding(10);
             this.tabYeuCau.Size = new System.Drawing.Size(1192, 530);
             this.tabYeuCau.TabIndex = 0;
-            this.tabYeuCau.Text = "1. Yêu cầu báo hỏng sự cố & Tiếp nhận xử lý (UC7.1 - UC7.3)";
+            this.tabYeuCau.Text = "1. Yêu cầu báo hỏng sự cố & Tiếp nhận xử lý";
             // 
             // grpDanhGia
             // 
@@ -155,7 +155,7 @@ namespace AnCuManagement.GUI.Forms
             this.grpDanhGia.Size = new System.Drawing.Size(332, 75);
             this.grpDanhGia.TabIndex = 3;
             this.grpDanhGia.TabStop = false;
-            this.grpDanhGia.Text = "Đánh giá chất lượng (Khách thuê - UC7.3)";
+            this.grpDanhGia.Text = "Đánh giá chất lượng (Khách thuê)";
             // 
             // btnDanhGia
             // 
@@ -212,7 +212,7 @@ namespace AnCuManagement.GUI.Forms
             this.grpXuLy.Size = new System.Drawing.Size(830, 75);
             this.grpXuLy.TabIndex = 2;
             this.grpXuLy.TabStop = false;
-            this.grpXuLy.Text = "Tiếp nhận & Cập nhật kết quả sửa chữa (Quản lý - UC7.2)";
+            this.grpXuLy.Text = "Tiếp nhận & Cập nhật kết quả sửa chữa (Quản lý)";
             // 
             // btnCapNhatXuLy
             // 
@@ -244,10 +244,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.cboTrangThaiXL.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTrangThaiXL.FormattingEnabled = true;
-            this.cboTrangThaiXL.Items.AddRange(new object[] {
-            "DangXuLy",
-            "HoanThanh",
-            "TuChoi"});
             this.cboTrangThaiXL.Location = new System.Drawing.Point(90, 31);
             this.cboTrangThaiXL.Name = "cboTrangThaiXL";
             this.cboTrangThaiXL.Size = new System.Drawing.Size(130, 25);
@@ -300,7 +296,7 @@ namespace AnCuManagement.GUI.Forms
             this.grpGuiYeuCau.Size = new System.Drawing.Size(1172, 115);
             this.grpGuiYeuCau.TabIndex = 0;
             this.grpGuiYeuCau.TabStop = false;
-            this.grpGuiYeuCau.Text = "Gửi yêu cầu báo hỏng / Phản ánh sự cố (Khách thuê - UC7.1)";
+            this.grpGuiYeuCau.Text = "Gửi yêu cầu báo hỏng / Phản ánh sự cố (Khách thuê)";
             // 
             // btnGuiYeuCau
             // 
@@ -348,9 +344,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.cboLoaiYeuCau.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLoaiYeuCau.FormattingEnabled = true;
-            this.cboLoaiYeuCau.Items.AddRange(new object[] {
-            "BaoHong",
-            "YeuCauKhac"});
             this.cboLoaiYeuCau.Location = new System.Drawing.Point(315, 28);
             this.cboLoaiYeuCau.Name = "cboLoaiYeuCau";
             this.cboLoaiYeuCau.Size = new System.Drawing.Size(140, 25);
@@ -392,7 +385,7 @@ namespace AnCuManagement.GUI.Forms
             this.tabThongBao.Padding = new System.Windows.Forms.Padding(10);
             this.tabThongBao.Size = new System.Drawing.Size(1192, 530);
             this.tabThongBao.TabIndex = 1;
-            this.tabThongBao.Text = "2. Bảng tin thông báo chung cư (UC7.4 - UC7.5)";
+            this.tabThongBao.Text = "2. Bảng tin thông báo chung cư";
             // 
             // dgvThongBao
             // 
@@ -431,7 +424,7 @@ namespace AnCuManagement.GUI.Forms
             this.grpDangTB.Size = new System.Drawing.Size(1172, 115);
             this.grpDangTB.TabIndex = 0;
             this.grpDangTB.TabStop = false;
-            this.grpDangTB.Text = "Đăng tin thông báo mới (Ban Quản lý - UC7.4)";
+            this.grpDangTB.Text = "Đăng tin thông báo mới (Ban Quản lý)";
             // 
             // btnDangThongBao
             // 
@@ -465,9 +458,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.cboLoaiTB.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLoaiTB.FormattingEnabled = true;
-            this.cboLoaiTB.Items.AddRange(new object[] {
-            "ToanToaNha",
-            "TheoPhong"});
             this.cboLoaiTB.Location = new System.Drawing.Point(665, 28);
             this.cboLoaiTB.Name = "cboLoaiTB";
             this.cboLoaiTB.Size = new System.Drawing.Size(140, 25);

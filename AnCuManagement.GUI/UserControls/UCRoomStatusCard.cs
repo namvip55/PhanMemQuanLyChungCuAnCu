@@ -32,8 +32,9 @@ namespace AnCuManagement.GUI.UserControls
             get => lblTrangThai.Text;
             set
             {
-                lblTrangThai.Text = value;
-                UpdateCardColor(value);
+                string display = AppConstants.ToDisplayTrangThaiPhong(value);
+                lblTrangThai.Text = display;
+                UpdateCardColor(display);
             }
         }
 

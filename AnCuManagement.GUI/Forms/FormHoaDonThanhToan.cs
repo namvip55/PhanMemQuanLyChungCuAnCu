@@ -31,6 +31,19 @@ namespace AnCuManagement.GUI.Forms
 
         private void FormHoaDonThanhToan_Load(object? sender, EventArgs e)
         {
+            cboLocTrangThai.DisplayMember = "Value";
+            cboLocTrangThai.ValueMember = "Key";
+            cboLocTrangThai.DataSource = AppConstants.GetTrangThaiHoaDonOptions(true);
+
+            cboHinhThuc.DisplayMember = "Value";
+            cboHinhThuc.ValueMember = "Key";
+            cboHinhThuc.DataSource = AppConstants.GetHinhThucThanhToanOptions();
+
+            dgvHoaDon.CellFormatting -= dgvHoaDon_CellFormatting;
+            dgvHoaDon.CellFormatting += dgvHoaDon_CellFormatting;
+            dgvLichSuThanhToan.CellFormatting -= dgvLichSuThanhToan_CellFormatting;
+            dgvLichSuThanhToan.CellFormatting += dgvLichSuThanhToan_CellFormatting;
+
             nudThang.Value = DateTime.Now.Month;
             nudNam.Value = DateTime.Now.Year;
             nudLocThang.Value = DateTime.Now.Month;
@@ -144,6 +157,26 @@ namespace AnCuManagement.GUI.Forms
             if (dgvHoaDon.Columns.Contains("GhiChu")) dgvHoaDon.Columns["GhiChu"].HeaderText = "Ghi chú";
         }
 
+        private void dgvHoaDon_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            if (dgvHoaDon.Columns[e.ColumnIndex].Name == "TrangThai")
+            {
+                e.Value = AppConstants.ToDisplayTrangThaiHoaDon(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
+        }
+
+        private void dgvLichSuThanhToan_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            if (dgvLichSuThanhToan.Columns[e.ColumnIndex].Name == "HinhThucThanhToan")
+            {
+                e.Value = AppConstants.ToDisplayHinhThucThanhToan(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
+        }
+
         private void dgvHoaDon_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.RowIndex >= dgvHoaDon.Rows.Count) return;
@@ -226,7 +259,7 @@ namespace AnCuManagement.GUI.Forms
                 int nam = (int)nudNam.Value;
 
                 var (success, message, maHD) = _bll.LapHoaDonThang(maPhong, thang, nam);
-                MessageBox.Show(message, "Thông báo (UC6.1)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadHoaDonList();
@@ -261,13 +294,13 @@ namespace AnCuManagement.GUI.Forms
                 {
                     MaHoaDon = _selectedMaHoaDon,
                     SoTienTra = soTien,
-                    HinhThucThanhToan = cboHinhThuc.SelectedItem?.ToString() ?? AppConstants.HINH_THUC_TIEN_MAT,
+                    HinhThucThanhToan = cboHinhThuc.SelectedValue?.ToString() ?? AppConstants.HINH_THUC_TIEN_MAT,
                     NguoiThu = txtNguoiThu.Text.Trim(),
                     GhiChu = txtGhiChuTT.Text.Trim()
                 };
 
                 var (success, message, id) = _bll.XacNhanThanhToan(tt);
-                MessageBox.Show(message, "Thông báo (UC6.4)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadHoaDonList();
@@ -314,7 +347,7 @@ Người nộp tiền                                 Người lập phiếu thu
                                                {nguoiThu}";
 
                 using var dlg = new Form();
-                dlg.Text = $"Phiếu thu tiền - HD {_selectedMaHoaDon} (UC6.5)";
+                dlg.Text = $"Phiếu thu tiền - HD {_selectedMaHoaDon}";
                 dlg.Size = new Size(700, 560);
                 dlg.StartPosition = FormStartPosition.CenterParent;
 
@@ -350,7 +383,7 @@ Người nộp tiền                                 Người lập phiếu thu
                         if (printDlg.ShowDialog(dlg) == DialogResult.OK)
                         {
                             printDoc.Print();
-                            MessageBox.Show("Lệnh in phiếu thu đã được gửi thành công (hoặc file PDF đã xuất lưu)!", "In phiếu thu (UC6.5)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MessageBox.Show("Lệnh in phiếu thu đã được gửi thành công (hoặc file PDF đã xuất lưu)!", "In phiếu thu", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                     }
                     catch (Exception exPrint)
@@ -383,10 +416,8 @@ Người nộp tiền                                 Người lập phiếu thu
         {
             try
             {
-                string? trangThai = null;
-                if (cboLocTrangThai.SelectedIndex == 1) trangThai = AppConstants.TRANG_THAI_HOA_DON_CHUA_TT;
-                else if (cboLocTrangThai.SelectedIndex == 2) trangThai = AppConstants.TRANG_THAI_HOA_DON_DA_TT;
-                else if (cboLocTrangThai.SelectedIndex == 3) trangThai = AppConstants.TRANG_THAI_HOA_DON_QUA_HAN;
+                string? ttVal = cboLocTrangThai.SelectedValue?.ToString();
+                string? trangThai = string.IsNullOrWhiteSpace(ttVal) ? null : ttVal;
 
                 int thang = (int)nudLocThang.Value;
                 int nam = (int)nudLocNam.Value;

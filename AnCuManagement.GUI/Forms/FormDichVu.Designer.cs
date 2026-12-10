@@ -74,7 +74,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(514, 25);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "UC5: QUẢN LÝ DANH MỤC & BIỂU PHÍ DỊCH VỤ CHUNG CƯ";
+            this.lblTitle.Text = "QUẢN LÝ DANH MỤC & BIỂU PHÍ DỊCH VỤ CHUNG CƯ";
             // 
             // grpThongTin
             // 

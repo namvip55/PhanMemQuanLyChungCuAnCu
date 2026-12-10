@@ -123,7 +123,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(606, 25);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "UC6: QUẢN LÝ HÓA ĐƠN THÁNG, ĐỐI SOÁT CÔNG NỢ & THANH TOÁN";
+            this.lblTitle.Text = "QUẢN LÝ HÓA ĐƠN THÁNG, ĐỐI SOÁT CÔNG NỢ & THANH TOÁN";
             // 
             // tabControl1
             // 
@@ -146,7 +146,7 @@ namespace AnCuManagement.GUI.Forms
             this.tabHoaDon.Padding = new System.Windows.Forms.Padding(10);
             this.tabHoaDon.Size = new System.Drawing.Size(1192, 530);
             this.tabHoaDon.TabIndex = 0;
-            this.tabHoaDon.Text = "1. Hóa đơn tổng hợp tháng (UC6.1, UC6.3, UC6.4)";
+            this.tabHoaDon.Text = "1. Hóa đơn tổng hợp tháng";
             // 
             // dgvHoaDon
             // 
@@ -184,7 +184,7 @@ namespace AnCuManagement.GUI.Forms
             this.grpLoc.Size = new System.Drawing.Size(1172, 65);
             this.grpLoc.TabIndex = 1;
             this.grpLoc.TabStop = false;
-            this.grpLoc.Text = "Tra cứu & Lọc công nợ hóa đơn (UC6.3)";
+            this.grpLoc.Text = "Tra cứu & Lọc công nợ hóa đơn";
             // 
             // btnTatCa
             // 
@@ -263,11 +263,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.cboLocTrangThai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLocTrangThai.FormattingEnabled = true;
-            this.cboLocTrangThai.Items.AddRange(new object[] {
-            "-- Tất cả --",
-            "ChuaThanhToan (Còn nợ)",
-            "DaThanhToan",
-            "QuaHan"});
             this.cboLocTrangThai.Location = new System.Drawing.Point(95, 26);
             this.cboLocTrangThai.Name = "cboLocTrangThai";
             this.cboLocTrangThai.Size = new System.Drawing.Size(180, 25);
@@ -297,8 +292,8 @@ namespace AnCuManagement.GUI.Forms
             this.grpLapHoaDon.Size = new System.Drawing.Size(1172, 70);
             this.grpLapHoaDon.TabIndex = 0;
             this.grpLapHoaDon.TabStop = false;
-            this.grpLapHoaDon.Text = "Tự động lập hóa đơn tổng hợp tháng (UC6.1 - Tiền phòng + Điện bậc thang EVN + Nướ" +
-    "c + Dịch vụ)";
+            this.grpLapHoaDon.Text = "Tự động lập hóa đơn tổng hợp tháng (Tiền phòng + Điện bậc thang EVN + Nước + Dịch" +
+    " vụ)";
             // 
             // btnLapHoaDon
             // 
@@ -392,7 +387,7 @@ namespace AnCuManagement.GUI.Forms
             this.tabThanhToan.Padding = new System.Windows.Forms.Padding(10);
             this.tabThanhToan.Size = new System.Drawing.Size(1192, 530);
             this.tabThanhToan.TabIndex = 1;
-            this.tabThanhToan.Text = "2. Chi tiết hóa đơn & Thu tiền (UC6.2, UC6.5)";
+            this.tabThanhToan.Text = "2. Chi tiết hóa đơn & Thu tiền";
             // 
             // grpLichSu
             // 
@@ -440,7 +435,7 @@ namespace AnCuManagement.GUI.Forms
             this.grpThuTien.Size = new System.Drawing.Size(492, 315);
             this.grpThuTien.TabIndex = 2;
             this.grpThuTien.TabStop = false;
-            this.grpThuTien.Text = "Xác nhận thu tiền / Lập phiếu thu (UC6.2, UC6.5)";
+            this.grpThuTien.Text = "Xác nhận thu tiền / Lập phiếu thu";
             // 
             // btnInPhieuThu
             // 
@@ -498,9 +493,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.cboHinhThuc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboHinhThuc.FormattingEnabled = true;
-            this.cboHinhThuc.Items.AddRange(new object[] {
-            "TienMat",
-            "ChuyenKhoan"});
             this.cboHinhThuc.Location = new System.Drawing.Point(145, 75);
             this.cboHinhThuc.Name = "cboHinhThuc";
             this.cboHinhThuc.Size = new System.Drawing.Size(315, 25);

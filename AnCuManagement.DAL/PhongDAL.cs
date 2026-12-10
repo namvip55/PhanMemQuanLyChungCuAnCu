@@ -1,6 +1,7 @@
 using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
+using AnCuManagement.Common;
 using AnCuManagement.DTO;
 
 namespace AnCuManagement.DAL
@@ -36,7 +37,7 @@ namespace AnCuManagement.DAL
                 new SqlParameter("@Tang", phong.Tang),
                 new SqlParameter("@DienTich", phong.DienTich),
                 new SqlParameter("@GiaThue", phong.GiaThue),
-                new SqlParameter("@TrangThai", phong.TrangThai),
+                new SqlParameter("@TrangThai", AppConstants.NormalizeTrangThaiPhongCode(phong.TrangThai)),
                 new SqlParameter("@LoaiPhong", (object?)phong.LoaiPhong ?? DBNull.Value),
                 new SqlParameter("@MoTa", (object?)phong.MoTa ?? DBNull.Value),
                 new SqlParameter("@MaToaNha", phong.MaToaNha)
@@ -54,7 +55,7 @@ namespace AnCuManagement.DAL
                 new SqlParameter("@Tang", phong.Tang),
                 new SqlParameter("@DienTich", phong.DienTich),
                 new SqlParameter("@GiaThue", phong.GiaThue),
-                new SqlParameter("@TrangThai", phong.TrangThai),
+                new SqlParameter("@TrangThai", AppConstants.NormalizeTrangThaiPhongCode(phong.TrangThai)),
                 new SqlParameter("@LoaiPhong", (object?)phong.LoaiPhong ?? DBNull.Value),
                 new SqlParameter("@MoTa", (object?)phong.MoTa ?? DBNull.Value),
                 new SqlParameter("@MaToaNha", phong.MaToaNha)
@@ -67,7 +68,7 @@ namespace AnCuManagement.DAL
             var p = new[]
             {
                 new SqlParameter("@MaPhong", maPhong),
-                new SqlParameter("@TrangThai", trangThai)
+                new SqlParameter("@TrangThai", AppConstants.NormalizeTrangThaiPhongCode(trangThai))
             };
             return DbHelper.ExecuteNonQuery("sp_CapNhatTrangThaiPhong", p);
         }
@@ -77,7 +78,7 @@ namespace AnCuManagement.DAL
             var p = new[]
             {
                 new SqlParameter("@Tang", (object?)tang ?? DBNull.Value),
-                new SqlParameter("@TrangThai", (object?)trangThai ?? DBNull.Value),
+                new SqlParameter("@TrangThai", string.IsNullOrWhiteSpace(trangThai) ? DBNull.Value : (object)AppConstants.NormalizeTrangThaiPhongCode(trangThai)),
                 new SqlParameter("@GiaMin", (object?)giaMin ?? DBNull.Value),
                 new SqlParameter("@GiaMax", (object?)giaMax ?? DBNull.Value)
             };
