@@ -30,20 +30,52 @@ namespace AnCuManagement.GUI.Forms
         {
             try
             {
+                // Bind các ComboBox bằng cặp (Mã DB, Tiếng Việt có dấu)
+                cboLoaiYeuCau.DisplayMember = "Value";
+                cboLoaiYeuCau.ValueMember = "Key";
+                cboLoaiYeuCau.DataSource = AppConstants.GetLoaiYeuCauOptions();
+
+                cboTrangThaiXL.DisplayMember = "Value";
+                cboTrangThaiXL.ValueMember = "Key";
+                cboTrangThaiXL.DataSource = AppConstants.GetTrangThaiYeuCauOptions();
+
+                cboLoaiTB.DisplayMember = "Value";
+                cboLoaiTB.ValueMember = "Key";
+                cboLoaiTB.DataSource = AppConstants.GetLoaiThongBaoOptions();
+
+                dgvYeuCau.CellFormatting -= dgvYeuCau_CellFormatting;
+                dgvYeuCau.CellFormatting += dgvYeuCau_CellFormatting;
+                dgvThongBao.CellFormatting -= dgvThongBao_CellFormatting;
+                dgvThongBao.CellFormatting += dgvThongBao_CellFormatting;
+
                 LoadPhongComboBoxes();
                 LoadYeuCau();
                 LoadThongBao();
 
                 if (cboLoaiYeuCau.Items.Count > 0) cboLoaiYeuCau.SelectedIndex = 0;
-                if (cboTrangThaiXL.Items.Count > 0) cboTrangThaiXL.SelectedIndex = 0;
+                if (cboTrangThaiXL.Items.Count > 0) cboTrangThaiXL.SelectedIndex = 1;
                 if (cboLoaiTB.Items.Count > 0) cboLoaiTB.SelectedIndex = 0;
+                cboLoaiTB_SelectedIndexChanged(cboLoaiTB, EventArgs.Empty);
 
                 // Phân quyền theo vai trò người dùng (Actor)
                 if (_currentUser != null && _currentUser.QuyenHan == AppConstants.QUYEN_KHACH_THUE)
                 {
-                    grpXuLy.Enabled = false;
-                    grpDangTB.Enabled = false;
+                    grpGuiYeuCau.Visible = true;
+                    grpGuiYeuCau.Enabled = true;
+                    grpDanhGia.Visible = true;
                     grpDanhGia.Enabled = true;
+
+                    grpXuLy.Visible = false;
+                    grpXuLy.Enabled = false;
+                    grpDangTB.Visible = false;
+                    grpDangTB.Enabled = false;
+
+                    int deltaTB = dgvThongBao.Top - grpDangTB.Top;
+                    if (deltaTB > 0)
+                    {
+                        dgvThongBao.Top = grpDangTB.Top;
+                        dgvThongBao.Height += deltaTB;
+                    }
 
                     if (_currentUser.MaKhachThue.HasValue)
                     {
@@ -57,14 +89,55 @@ namespace AnCuManagement.GUI.Forms
                 }
                 else
                 {
-                    // Ban Quản lý / Chủ chung cư
+                    // Ban Quản lý / Chủ chung cư: chỉ tiếp nhận xử lý và đăng thông báo, không gửi yêu cầu hay đánh giá thay khách thuê
+                    grpGuiYeuCau.Visible = false;
+                    grpGuiYeuCau.Enabled = false;
+                    grpDanhGia.Visible = false;
+                    grpDanhGia.Enabled = false;
+
+                    grpXuLy.Visible = true;
                     grpXuLy.Enabled = true;
+                    grpDangTB.Visible = true;
                     grpDangTB.Enabled = true;
+
+                    int deltaTop = dgvYeuCau.Top - grpGuiYeuCau.Top;
+                    if (deltaTop > 0)
+                    {
+                        dgvYeuCau.Top = grpGuiYeuCau.Top;
+                        dgvYeuCau.Height += deltaTop;
+                    }
+                    grpXuLy.Width = Math.Max(grpXuLy.Width, tabYeuCau.ClientSize.Width - 20);
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi nạp dữ liệu: " + ex.Message, "Thông báo lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvYeuCau_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            string colName = dgvYeuCau.Columns[e.ColumnIndex].Name;
+            if (colName == "LoaiYeuCau")
+            {
+                e.Value = AppConstants.ToDisplayLoaiYeuCau(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
+            else if (colName == "TrangThai")
+            {
+                e.Value = AppConstants.ToDisplayTrangThaiYeuCau(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
+        }
+
+        private void dgvThongBao_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            if (dgvThongBao.Columns[e.ColumnIndex].Name == "LoaiThongBao")
+            {
+                e.Value = AppConstants.ToDisplayLoaiThongBao(e.Value.ToString());
+                e.FormattingApplied = true;
             }
         }
 
@@ -136,6 +209,12 @@ namespace AnCuManagement.GUI.Forms
         {
             try
             {
+                if (_currentUser != null && _currentUser.QuyenHan != AppConstants.QUYEN_KHACH_THUE)
+                {
+                    MessageBox.Show("Chỉ tài khoản Khách thuê mới có quyền gửi yêu cầu sự cố!", "Phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 if (cboPhong.SelectedValue == null)
                 {
                     MessageBox.Show("Vui lòng chọn căn hộ báo sự cố!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -165,13 +244,15 @@ namespace AnCuManagement.GUI.Forms
                 else
                 {
                     maKhachThue = _khachBLL.LayMaKhachThueTheoPhong(maPhong);
-                    if (maKhachThue <= 0)
-                    {
-                        maKhachThue = 1; // Fallback mặc định
-                    }
                 }
 
-                string loaiYeuCau = cboLoaiYeuCau.SelectedItem?.ToString() ?? AppConstants.LOAI_YEU_CAU_BAO_HONG;
+                if (maKhachThue <= 0)
+                {
+                    MessageBox.Show("Không xác định được hồ sơ khách thuê của căn hộ này!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string loaiYeuCau = cboLoaiYeuCau.SelectedValue?.ToString() ?? AppConstants.LOAI_YEU_CAU_BAO_HONG;
 
                 YeuCauDTO yc = new()
                 {
@@ -217,7 +298,7 @@ namespace AnCuManagement.GUI.Forms
                     string? trangThai = row.Cells["TrangThai"]?.Value?.ToString();
                     if (!string.IsNullOrEmpty(trangThai))
                     {
-                        cboTrangThaiXL.SelectedItem = trangThai;
+                        cboTrangThaiXL.SelectedValue = AppConstants.ToCodeTrangThaiYeuCau(trangThai);
                     }
 
                     txtKetQua.Text = row.Cells["KetQuaXuLy"]?.Value?.ToString() ?? "";
@@ -248,7 +329,7 @@ namespace AnCuManagement.GUI.Forms
 
             try
             {
-                string trangThai = cboTrangThaiXL.SelectedItem?.ToString() ?? "DangXuLy";
+                string trangThai = cboTrangThaiXL.SelectedValue?.ToString() ?? AppConstants.TRANG_THAI_YEU_CAU_DANG_XU_LY;
                 string ketQua = txtKetQua.Text.Trim();
 
                 var res = _bll.XuLyYeuCau(_selectedMaYeuCau, trangThai, ketQua);
@@ -310,7 +391,7 @@ namespace AnCuManagement.GUI.Forms
         {
             try
             {
-                bool isTheoPhong = cboLoaiTB.SelectedItem?.ToString() == "TheoPhong";
+                bool isTheoPhong = cboLoaiTB.SelectedValue?.ToString() == AppConstants.LOAI_THONG_BAO_THEO_PHONG;
                 cboPhongTB.Visible = isTheoPhong;
                 lblPhongTB.Visible = isTheoPhong;
             }
@@ -335,9 +416,9 @@ namespace AnCuManagement.GUI.Forms
                     return;
                 }
 
-                string loaiTB = cboLoaiTB.SelectedItem?.ToString() ?? "ToanToaNha";
+                string loaiTB = cboLoaiTB.SelectedValue?.ToString() ?? AppConstants.LOAI_THONG_BAO_TOAN_TOA_NHA;
                 int? maPhong = null;
-                if (loaiTB == "TheoPhong" && cboPhongTB.SelectedValue != null)
+                if (loaiTB == AppConstants.LOAI_THONG_BAO_THEO_PHONG && cboPhongTB.SelectedValue != null)
                 {
                     maPhong = Convert.ToInt32(cboPhongTB.SelectedValue);
                 }

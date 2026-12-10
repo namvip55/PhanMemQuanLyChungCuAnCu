@@ -70,7 +70,7 @@ namespace AnCuManagement.BLL
             DataTable dtChiSo = _chiSoDAL.GetChiSoTheoPhongThang(maPhong, thang, nam);
             if (dtChiSo.Rows.Count == 0)
             {
-                return (false, $"Phòng {soPhong} chưa chốt chỉ số điện nước kỳ {thang:D2}/{nam}. Vui lòng chốt số tại UC5 trước khi lập hóa đơn.", 0);
+                return (false, $"Phòng {soPhong} chưa chốt chỉ số điện nước kỳ {thang:D2}/{nam}. Vui lòng chốt số tại mục Chỉ số điện nước trước khi lập hóa đơn.", 0);
             }
 
             DataRow csRow = dtChiSo.Rows[0];

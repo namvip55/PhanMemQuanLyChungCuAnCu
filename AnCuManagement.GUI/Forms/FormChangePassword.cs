@@ -33,7 +33,7 @@ namespace AnCuManagement.GUI.Forms
 
                 if (success)
                 {
-                    MessageBox.Show(message, "Thông báo (UC1.4)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     this.DialogResult = DialogResult.OK;
                     this.Close();
                 }

@@ -26,6 +26,11 @@ namespace AnCuManagement.BLL
                 return (false, "Vui lòng chọn phòng phát sinh sự cố hoặc yêu cầu.", 0);
             }
 
+            if (yc.MaKhachThue <= 0)
+            {
+                return (false, "Không xác định được khách thuê gửi yêu cầu.", 0);
+            }
+
             if (string.IsNullOrWhiteSpace(yc.TieuDe))
             {
                 return (false, "Tiêu đề yêu cầu không được để trống.", 0);
@@ -36,10 +41,7 @@ namespace AnCuManagement.BLL
                 return (false, "Nội dung phản ánh sự cố không được để trống.", 0);
             }
 
-            if (string.IsNullOrWhiteSpace(yc.LoaiYeuCau))
-            {
-                yc.LoaiYeuCau = "BaoHong";
-            }
+            yc.LoaiYeuCau = AppConstants.ToCodeLoaiYeuCau(yc.LoaiYeuCau);
 
             int id = _dal.ThemYeuCau(yc);
             return id > 0 ? (true, "Gửi yêu cầu báo hỏng thành công!", id) : (false, "Không thể gửi yêu cầu.", 0);
@@ -51,6 +53,8 @@ namespace AnCuManagement.BLL
             {
                 return (false, "Mã yêu cầu không hợp lệ.");
             }
+
+            trangThai = AppConstants.ToCodeTrangThaiYeuCau(trangThai);
 
             if (trangThai != AppConstants.TRANG_THAI_YEU_CAU_MOI &&
                 trangThai != AppConstants.TRANG_THAI_YEU_CAU_DANG_XU_LY &&
@@ -101,6 +105,8 @@ namespace AnCuManagement.BLL
             {
                 return (false, "Nội dung thông báo không được để trống.", 0);
             }
+
+            tb.LoaiThongBao = AppConstants.ToCodeLoaiThongBao(tb.LoaiThongBao);
 
             int id = _dal.ThemThongBao(tb);
             return id > 0 ? (true, "Đăng thông báo thành công!", id) : (false, "Không thể đăng thông báo.", 0);

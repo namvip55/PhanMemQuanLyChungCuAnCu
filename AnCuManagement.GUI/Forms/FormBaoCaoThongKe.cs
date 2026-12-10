@@ -37,6 +37,9 @@ namespace AnCuManagement.GUI.Forms
                 nudThangCN.Value = currentMonth;
                 nudNamCN.Value = currentYear;
 
+                dgvPhong.CellFormatting -= dgvPhong_CellFormatting;
+                dgvPhong.CellFormatting += dgvPhong_CellFormatting;
+
                 LoadDashboard();
                 LoadDoanhThu((int)nudThangDT.Value, (int)nudNamDT.Value);
                 LoadCongNo((int)nudThangCN.Value, (int)nudNamCN.Value);
@@ -310,11 +313,62 @@ namespace AnCuManagement.GUI.Forms
             try
             {
                 dgvPhong.DataSource = _bll.BaoCaoTinhTrangPhong();
+                if (dgvPhong.Columns.Contains("TrangThai"))
+                {
+                    dgvPhong.Columns["TrangThai"].HeaderText = "Trạng thái";
+                    dgvPhong.Columns["TrangThai"].MinimumWidth = 120;
+                }
+                if (dgvPhong.Columns.Contains("SoLuong"))
+                {
+                    dgvPhong.Columns["SoLuong"].HeaderText = "Số lượng";
+                    dgvPhong.Columns["SoLuong"].MinimumWidth = 90;
+                }
+                if (dgvPhong.Columns.Contains("TyLePhanTram"))
+                {
+                    dgvPhong.Columns["TyLePhanTram"].HeaderText = "Tỷ lệ (%)";
+                    dgvPhong.Columns["TyLePhanTram"].MinimumWidth = 90;
+                }
+
                 dgvKhach.DataSource = _bll.BaoCaoKhachThue();
+                if (dgvKhach.Columns.Contains("TongKhachThue"))
+                {
+                    dgvKhach.Columns["TongKhachThue"].HeaderText = "Tổng khách thuê";
+                    dgvKhach.Columns["TongKhachThue"].MinimumWidth = 115;
+                }
+                if (dgvKhach.Columns.Contains("TongChuHo"))
+                {
+                    dgvKhach.Columns["TongChuHo"].HeaderText = "Tổng chủ hộ";
+                    dgvKhach.Columns["TongChuHo"].MinimumWidth = 100;
+                }
+                if (dgvKhach.Columns.Contains("SoNam"))
+                {
+                    dgvKhach.Columns["SoNam"].HeaderText = "Số nam";
+                    dgvKhach.Columns["SoNam"].MinimumWidth = 75;
+                }
+                if (dgvKhach.Columns.Contains("SoNu"))
+                {
+                    dgvKhach.Columns["SoNu"].HeaderText = "Số nữ";
+                    dgvKhach.Columns["SoNu"].MinimumWidth = 75;
+                }
+                if (dgvKhach.Columns.Contains("KhachMoiThangNay"))
+                {
+                    dgvKhach.Columns["KhachMoiThangNay"].HeaderText = "Khách mới (30 ngày)";
+                    dgvKhach.Columns["KhachMoiThangNay"].MinimumWidth = 135;
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi tải danh mục phòng và khách: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvPhong_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            if (dgvPhong.Columns[e.ColumnIndex].Name == "TrangThai")
+            {
+                e.Value = AppConstants.ToDisplayTrangThaiPhong(e.Value.ToString());
+                e.FormattingApplied = true;
             }
         }
 
@@ -372,7 +426,7 @@ namespace AnCuManagement.GUI.Forms
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
                     ExcelExportHelper.ExportDataTableToExcel(dt, sfd.FileName, sheetName);
-                    MessageBox.Show($"Xuất báo cáo Excel thành công!\nFile: {sfd.FileName}", "Thành công (UC8.5)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show($"Xuất báo cáo Excel thành công!\nFile: {sfd.FileName}", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)

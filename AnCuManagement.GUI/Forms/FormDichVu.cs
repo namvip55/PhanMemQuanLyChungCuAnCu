@@ -116,7 +116,7 @@ namespace AnCuManagement.GUI.Forms
                 };
 
                 var (success, message, id) = _dichVuBLL.ThemDichVu(dv);
-                MessageBox.Show(message, "Thông báo (UC5.3)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();
@@ -156,7 +156,7 @@ namespace AnCuManagement.GUI.Forms
                 };
 
                 var (success, message) = _dichVuBLL.CapNhatDichVu(dv);
-                MessageBox.Show(message, "Thông báo (UC5.3)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();

@@ -2,6 +2,7 @@ using System;
 using System.Data;
 using System.Windows.Forms;
 using AnCuManagement.BLL;
+using AnCuManagement.Common;
 using AnCuManagement.DTO;
 
 namespace AnCuManagement.GUI.Forms
@@ -25,8 +26,21 @@ namespace AnCuManagement.GUI.Forms
 
         private void FormThietBiPhong_Load(object? sender, EventArgs e)
         {
+            dgvThietBi.CellFormatting -= dgvThietBi_CellFormatting;
+            dgvThietBi.CellFormatting += dgvThietBi_CellFormatting;
+
             cboTinhTrang.SelectedIndex = 0;
             LoadPhongComboBox();
+        }
+
+        private void dgvThietBi_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            if (dgvThietBi.Columns[e.ColumnIndex].Name == "TinhTrang")
+            {
+                e.Value = AppConstants.NormalizeTinhTrangThietBi(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
         }
 
         private void LoadPhongComboBox()
@@ -100,7 +114,7 @@ namespace AnCuManagement.GUI.Forms
                 _selectedMaThietBi = Convert.ToInt32(row.Cells["MaThietBi"].Value);
                 txtTenThietBi.Text = row.Cells["TenThietBi"].Value?.ToString() ?? "";
                 nudSoLuong.Value = Convert.ToDecimal(row.Cells["SoLuong"].Value ?? 1);
-                cboTinhTrang.SelectedItem = row.Cells["TinhTrang"].Value?.ToString() ?? "Tốt";
+                cboTinhTrang.SelectedItem = AppConstants.NormalizeTinhTrangThietBi(row.Cells["TinhTrang"].Value?.ToString());
                 txtGhiChu.Text = row.Cells["GhiChu"].Value?.ToString() ?? "";
 
                 if (DateTime.TryParse(row.Cells["NgayLapDat"].Value?.ToString(), out DateTime ngay))
@@ -126,13 +140,13 @@ namespace AnCuManagement.GUI.Forms
                     MaPhong = maPhong,
                     TenThietBi = txtTenThietBi.Text.Trim(),
                     SoLuong = (int)nudSoLuong.Value,
-                    TinhTrang = cboTinhTrang.SelectedItem?.ToString() ?? "Tốt",
+                    TinhTrang = AppConstants.NormalizeTinhTrangThietBi(cboTinhTrang.SelectedItem?.ToString()),
                     NgayLapDat = dtpNgayLapDat.Value.Date,
                     GhiChu = txtGhiChu.Text.Trim()
                 };
 
                 var (success, message, id) = _thietBiBLL.ThemThietBi(tb);
-                MessageBox.Show(message, "Thông báo (UC2.2)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadThietBiTheoPhong();
@@ -162,13 +176,13 @@ namespace AnCuManagement.GUI.Forms
                     MaPhong = maPhong,
                     TenThietBi = txtTenThietBi.Text.Trim(),
                     SoLuong = (int)nudSoLuong.Value,
-                    TinhTrang = cboTinhTrang.SelectedItem?.ToString() ?? "Tốt",
+                    TinhTrang = AppConstants.NormalizeTinhTrangThietBi(cboTinhTrang.SelectedItem?.ToString()),
                     NgayLapDat = dtpNgayLapDat.Value.Date,
                     GhiChu = txtGhiChu.Text.Trim()
                 };
 
                 var (success, message) = _thietBiBLL.CapNhatThietBi(tb);
-                MessageBox.Show(message, "Thông báo (UC2.2)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadThietBiTheoPhong();
@@ -190,7 +204,7 @@ namespace AnCuManagement.GUI.Forms
                     return;
                 }
 
-                if (MessageBox.Show("Bạn có chắc chắn muốn xóa thiết bị này khỏi phòng?", "Xác nhận (UC2.2)", 
+                if (MessageBox.Show("Bạn có chắc chắn muốn xóa thiết bị này khỏi phòng?", "Xác nhận", 
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     var (success, message) = _thietBiBLL.XoaThietBi(_selectedMaThietBi);

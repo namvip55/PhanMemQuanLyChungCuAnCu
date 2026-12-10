@@ -57,10 +57,8 @@ namespace AnCuManagement.BLL
                 }
             }
 
-            if (string.IsNullOrWhiteSpace(phong.TrangThai))
-            {
-                phong.TrangThai = AppConstants.TRANG_THAI_PHONG_TRONG;
-            }
+            phong.TrangThai = AppConstants.NormalizeTrangThaiPhongCode(phong.TrangThai);
+            phong.LoaiPhong = AppConstants.NormalizeLoaiPhong(phong.LoaiPhong);
 
             int id = _phongDAL.ThemPhong(phong);
             return id > 0 ? (true, "Thêm phòng mới thành công!", id) : (false, "Không thể thêm phòng.", 0);
@@ -120,6 +118,9 @@ namespace AnCuManagement.BLL
                 }
             }
 
+            phong.TrangThai = AppConstants.NormalizeTrangThaiPhongCode(phong.TrangThai);
+            phong.LoaiPhong = AppConstants.NormalizeLoaiPhong(phong.LoaiPhong);
+
             int res = _phongDAL.CapNhatPhong(phong);
             return res > 0 ? (true, "Cập nhật thông tin phòng thành công!") : (false, "Cập nhật thất bại.");
         }
@@ -145,7 +146,8 @@ namespace AnCuManagement.BLL
                 }
             }
 
-            int res = _phongDAL.CapNhatTrangThaiPhong(maPhong, trangThai);
+            string maTrangThai = AppConstants.NormalizeTrangThaiPhongCode(trangThai);
+            int res = _phongDAL.CapNhatTrangThaiPhong(maPhong, maTrangThai);
             return res > 0 ? (true, "Cập nhật trạng thái phòng thành công!") : (false, "Cập nhật thất bại.");
         }
 
@@ -178,11 +180,14 @@ namespace AnCuManagement.BLL
                 Tang = Convert.ToInt32(row["Tang"]),
                 DienTich = Convert.ToDecimal(row["DienTich"]),
                 GiaThue = giaThueMoi,
-                TrangThai = row["TrangThai"].ToString() ?? AppConstants.TRANG_THAI_PHONG_TRONG,
-                LoaiPhong = row["LoaiPhong"]?.ToString(),
+                TrangThai = AppConstants.NormalizeTrangThaiPhongCode(row["TrangThai"]?.ToString()),
+                LoaiPhong = AppConstants.NormalizeLoaiPhong(row["LoaiPhong"]?.ToString()),
                 MoTa = row["MoTa"]?.ToString(),
                 MaToaNha = Convert.ToInt32(row["MaToaNha"])
             };
+
+            phong.TrangThai = AppConstants.NormalizeTrangThaiPhongCode(phong.TrangThai);
+            phong.LoaiPhong = AppConstants.NormalizeLoaiPhong(phong.LoaiPhong);
 
             int res = _phongDAL.CapNhatPhong(phong);
             return res > 0 ? (true, $"Cập nhật biểu giá thuê phòng thành công: {FormatHelper.FormatTienVND(giaThueMoi)}") : (false, "Cập nhật giá thuê thất bại.");
@@ -190,7 +195,8 @@ namespace AnCuManagement.BLL
 
         public DataTable TimKiemPhong(int? tang, string? trangThai, decimal? giaMin, decimal? giaMax)
         {
-            return _phongDAL.TimKiemPhong(tang, trangThai, giaMin, giaMax);
+            string? maTrangThai = string.IsNullOrWhiteSpace(trangThai) ? null : AppConstants.NormalizeTrangThaiPhongCode(trangThai);
+            return _phongDAL.TimKiemPhong(tang, maTrangThai, giaMin, giaMax);
         }
 
         public DataTable GetPhongTheoMa(int maPhong)

@@ -25,6 +25,17 @@ namespace AnCuManagement.GUI.Forms
 
         private void FormPhong_Load(object? sender, EventArgs e)
         {
+            cboTrangThai.DisplayMember = "Value";
+            cboTrangThai.ValueMember = "Key";
+            cboTrangThai.DataSource = AppConstants.GetTrangThaiPhongOptions(false);
+
+            cboLocTrangThai.DisplayMember = "Value";
+            cboLocTrangThai.ValueMember = "Key";
+            cboLocTrangThai.DataSource = AppConstants.GetTrangThaiPhongOptions(true);
+
+            dgvPhong.CellFormatting -= dgvPhong_CellFormatting;
+            dgvPhong.CellFormatting += dgvPhong_CellFormatting;
+
             LoadToaNhaCombo();
             cboTrangThai.SelectedIndex = 0;
             cboLoaiPhong.SelectedIndex = 0;
@@ -32,6 +43,22 @@ namespace AnCuManagement.GUI.Forms
             cboLocTrangThai.SelectedIndex = 0;
 
             LoadData();
+        }
+
+        private void dgvPhong_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            string colName = dgvPhong.Columns[e.ColumnIndex].Name;
+            if (colName == "TrangThai")
+            {
+                e.Value = AppConstants.ToDisplayTrangThaiPhong(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
+            else if (colName == "LoaiPhong")
+            {
+                e.Value = AppConstants.NormalizeLoaiPhong(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
         }
 
         private void LoadToaNhaCombo()
@@ -114,8 +141,8 @@ namespace AnCuManagement.GUI.Forms
                 nudTang.Value = Convert.ToDecimal(row["Tang"] ?? 1);
                 nudDienTich.Value = Convert.ToDecimal(row["DienTich"] ?? 45);
                 txtGiaThue.Text = row["GiaThue"]?.ToString() ?? "";
-                cboTrangThai.SelectedItem = row["TrangThai"]?.ToString() ?? "Trống";
-                cboLoaiPhong.SelectedItem = row["LoaiPhong"]?.ToString() ?? "Phòng Đơn";
+                cboTrangThai.SelectedValue = AppConstants.NormalizeTrangThaiPhongCode(row["TrangThai"]?.ToString());
+                cboLoaiPhong.SelectedItem = AppConstants.NormalizeLoaiPhong(row["LoaiPhong"]?.ToString());
                 txtMoTa.Text = row["MoTa"]?.ToString() ?? "";
 
                 if (row["MaToaNha"] != DBNull.Value && int.TryParse(row["MaToaNha"].ToString(), out int maTN))
@@ -143,7 +170,12 @@ namespace AnCuManagement.GUI.Forms
 
             if (dgvPhong.Columns.Contains("MaPhong")) dgvPhong.Columns["MaPhong"].HeaderText = "Mã phòng";
             if (dgvPhong.Columns.Contains("SoPhong")) dgvPhong.Columns["SoPhong"].HeaderText = "Số phòng";
-            if (dgvPhong.Columns.Contains("Tang")) dgvPhong.Columns["Tang"].HeaderText = "Tầng";
+            if (dgvPhong.Columns.Contains("Tang"))
+            {
+                dgvPhong.Columns["Tang"].HeaderText = "Tầng";
+                dgvPhong.Columns["Tang"].MinimumWidth = 65;
+                dgvPhong.Columns["Tang"].FillWeight = 45;
+            }
             if (dgvPhong.Columns.Contains("DienTich"))
             {
                 dgvPhong.Columns["DienTich"].HeaderText = "Diện tích (m²)";
@@ -178,8 +210,8 @@ namespace AnCuManagement.GUI.Forms
                 nudTang.Value = Convert.ToDecimal(row.Cells["Tang"].Value ?? 1);
                 nudDienTich.Value = Convert.ToDecimal(row.Cells["DienTich"].Value ?? 45);
                 txtGiaThue.Text = row.Cells["GiaThue"].Value?.ToString() ?? "";
-                cboTrangThai.SelectedItem = row.Cells["TrangThai"].Value?.ToString() ?? "Trống";
-                cboLoaiPhong.SelectedItem = row.Cells["LoaiPhong"].Value?.ToString() ?? "Phòng Đơn";
+                cboTrangThai.SelectedValue = AppConstants.NormalizeTrangThaiPhongCode(row.Cells["TrangThai"].Value?.ToString());
+                cboLoaiPhong.SelectedItem = AppConstants.NormalizeLoaiPhong(row.Cells["LoaiPhong"].Value?.ToString());
                 txtMoTa.Text = row.Cells["MoTa"].Value?.ToString() ?? "";
 
                 if (row.Cells["MaToaNha"].Value != DBNull.Value && int.TryParse(row.Cells["MaToaNha"].Value.ToString(), out int maTN))
@@ -211,8 +243,8 @@ namespace AnCuManagement.GUI.Forms
                     Tang = (int)nudTang.Value,
                     DienTich = nudDienTich.Value,
                     GiaThue = giaThue,
-                    TrangThai = cboTrangThai.SelectedItem?.ToString() ?? AppConstants.TRANG_THAI_PHONG_TRONG,
-                    LoaiPhong = cboLoaiPhong.SelectedItem?.ToString() ?? "Phòng Đơn",
+                    TrangThai = cboTrangThai.SelectedValue?.ToString() ?? AppConstants.TRANG_THAI_PHONG_TRONG_KD,
+                    LoaiPhong = AppConstants.NormalizeLoaiPhong(cboLoaiPhong.SelectedItem?.ToString()),
                     MoTa = txtMoTa.Text.Trim(),
                     MaToaNha = maToaNha
                 };
@@ -260,8 +292,8 @@ namespace AnCuManagement.GUI.Forms
                     Tang = (int)nudTang.Value,
                     DienTich = nudDienTich.Value,
                     GiaThue = giaThue,
-                    TrangThai = cboTrangThai.SelectedItem?.ToString() ?? AppConstants.TRANG_THAI_PHONG_TRONG,
-                    LoaiPhong = cboLoaiPhong.SelectedItem?.ToString() ?? "Phòng Đơn",
+                    TrangThai = cboTrangThai.SelectedValue?.ToString() ?? AppConstants.TRANG_THAI_PHONG_TRONG_KD,
+                    LoaiPhong = AppConstants.NormalizeLoaiPhong(cboLoaiPhong.SelectedItem?.ToString()),
                     MoTa = txtMoTa.Text.Trim(),
                     MaToaNha = maToaNha
                 };
@@ -289,9 +321,9 @@ namespace AnCuManagement.GUI.Forms
                     return;
                 }
 
-                string trangThaiMoi = cboTrangThai.SelectedItem?.ToString() ?? AppConstants.TRANG_THAI_PHONG_TRONG;
+                string trangThaiMoi = cboTrangThai.SelectedValue?.ToString() ?? AppConstants.TRANG_THAI_PHONG_TRONG_KD;
                 var (success, message) = _phongBLL.CapNhatTrangThaiPhong(_selectedMaPhong, trangThaiMoi);
-                MessageBox.Show(message, "Đổi trạng thái phòng (UC2.3)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Đổi trạng thái phòng", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();
@@ -321,7 +353,7 @@ namespace AnCuManagement.GUI.Forms
                 }
 
                 var (success, message) = _phongBLL.CapNhatGiaThue(_selectedMaPhong, giaThueMoi);
-                MessageBox.Show(message, "Cập nhật giá thuê (UC2.5)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Cập nhật giá thuê", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();
@@ -338,7 +370,8 @@ namespace AnCuManagement.GUI.Forms
             try
             {
                 int? tang = cboLocTang.SelectedIndex > 0 ? cboLocTang.SelectedIndex : null;
-                string? trangThai = cboLocTrangThai.SelectedIndex > 0 ? cboLocTrangThai.SelectedItem?.ToString() : null;
+                string? trangThaiVal = cboLocTrangThai.SelectedValue?.ToString();
+                string? trangThai = string.IsNullOrWhiteSpace(trangThaiVal) ? null : trangThaiVal;
 
                 decimal? giaMin = null;
                 if (!string.IsNullOrWhiteSpace(txtGiaMin.Text) && decimal.TryParse(txtGiaMin.Text.Replace(".", "").Replace(",", "").Trim(), out decimal minVal))

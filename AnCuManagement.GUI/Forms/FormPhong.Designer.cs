@@ -119,7 +119,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(434, 25);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "UC2: QUẢN LÝ PHÒNG & TRẠNG THÁI CHO THUÊ";
+            this.lblTitle.Text = "QUẢN LÝ PHÒNG & TRẠNG THÁI CHO THUÊ";
             // 
             // grpThongTin
             // 
@@ -264,11 +264,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.cboTrangThai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTrangThai.FormattingEnabled = true;
-            this.cboTrangThai.Items.AddRange(new object[] {
-            "Trống",
-            "ĐangThuê",
-            "SửaChữa",
-            "ĐặtCọc"});
             this.cboTrangThai.Location = new System.Drawing.Point(365, 75);
             this.cboTrangThai.Name = "cboTrangThai";
             this.cboTrangThai.Size = new System.Drawing.Size(150, 25);
@@ -392,7 +387,7 @@ namespace AnCuManagement.GUI.Forms
             this.grpTimKiem.Size = new System.Drawing.Size(1176, 65);
             this.grpTimKiem.TabIndex = 2;
             this.grpTimKiem.TabStop = false;
-            this.grpTimKiem.Text = "Tra cứu & Lọc danh sách phòng (UC2.4)";
+            this.grpTimKiem.Text = "Tra cứu & Lọc danh sách phòng";
             // 
             // btnTatCa
             // 
@@ -450,12 +445,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.cboLocTrangThai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLocTrangThai.FormattingEnabled = true;
-            this.cboLocTrangThai.Items.AddRange(new object[] {
-            "-- Tất cả trạng thái --",
-            "Trống",
-            "ĐangThuê",
-            "SửaChữa",
-            "ĐặtCọc"});
             this.cboLocTrangThai.Location = new System.Drawing.Point(265, 25);
             this.cboLocTrangThai.Name = "cboLocTrangThai";
             this.cboLocTrangThai.Size = new System.Drawing.Size(145, 25);

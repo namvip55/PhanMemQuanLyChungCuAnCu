@@ -228,16 +228,21 @@ namespace AnCuManagement.DAL
         }
 
         /// <summary>
-        /// Xu ly chuyen doi cac chuoi bi loi encoding CP1252/Latin1 sang Tieng Viet khong dau sach se
+        /// Xu ly chuyen doi cac chuoi bi loi encoding CP1252/Latin1 (mojibake) ma khong lam hong Tieng Viet Unicode hop le
         /// </summary>
         public static string SanitizeMojibake(string s)
         {
             if (string.IsNullOrEmpty(s)) return s;
 
-            // Kiem tra nhanh xem chuoi co chua ky tu loi font khong
-            if (!s.Contains('Ä') && !s.Contains('Ã') && !s.Contains('á') && !s.Contains('»') && 
-                !s.Contains('º') && !s.Contains('²') && !s.Contains('¿') && !s.Contains('¡') && 
-                !s.Contains('Â') && !s.Contains('Æ') && !s.Contains("fn"))
+            // Chi kich hoat khi phat hien dau hieu mojibake thuc su (UTF-8 bi doc sai thanh CP1252),
+            // KHONG kich hoat voi cac ky tu Tieng Viet co dau hop le nhu 'á', 'Â', 'Ã'
+            bool hasMojibake = s.Contains('Ä') || s.Contains("á»") || s.Contains("áº") ||
+                               s.Contains("Æ°") || s.Contains("Æ¡") || s.Contains("Ã²") ||
+                               s.Contains("Ã³") || s.Contains("Ã´") || s.Contains("Ã¡") ||
+                               s.Contains("Ãª") || s.Contains("Ã¹") || s.Contains("Ã\u00A0") ||
+                               s.Contains('»') || s.Contains('º') || s.Contains('¿') || s.Contains('¡');
+
+            if (!hasMojibake)
             {
                 return s;
             }
@@ -245,89 +250,30 @@ namespace AnCuManagement.DAL
             // 1. Cac cum tu trang thai va phong co ban
             if (s.Contains("ÄangThu") || s.Contains("ÄangThuÃª")) return "DangThue";
             if (s.Contains("Trá»‘ng") || s.Contains("Trá»")) return "Trong";
-            if (s.Contains("Sá»­a") || s.Contains("Sua")) return "SuaChua";
+            if (s.Contains("Sá»­a")) return "SuaChua";
             if (s.Contains("Äáº·t")) return "DatCoc";
-            if (s.Contains("PhÃ²ng ÄÆ¡n") || s.Contains("PhÃ²ng Ä")) return "Phong Don";
-            if (s.Contains("PhÃ²ng ÄÃ´i")) return "Phong Doi";
+            if (s.Contains("PhÃ²ng ÄÆ¡n") || s.Contains("PhÃ²ng Ä")) return "Phòng Đơn";
+            if (s.Contains("PhÃ²ng ÄÃ´i")) return "Phòng Đôi";
 
-            // 2. Thay the cac cum tu thuong gap
+            // 2. Thay the cac cum tu mojibake thuong gap
             var replaces = new (string Key, string Val)[]
             {
-                ("CÃfn", "Can"),
-                ("CÄfn", "Can"),
-                ("Äá»— Diá»‡u Linh", "Do Dieu Linh"),
-                ("Äá»— Diá»‡u Li", "Do Dieu Linh"),
-                ("Äáº·ng Tiáº¿n Ä", "Dang Tien Dat"),
-                ("Äáº·ng Tiáº¿n", "Dang Tien Dat"),
-                ("Äinh Mai Anh", "Dinh Mai Anh"),
-                ("BÃ¹i Thá»¹ Trang", "Bui Thuy Trang"),
-                ("BÃ¹i Thá»¹", "Bui Thuy Trang"),
-                ("LÃ½ VÄfn Háº-u", "Ly Van Hau"),
-                ("HoÃ ng Cáº©m", "Hoang Cam Tu"),
-                ("Pháº¡m Quang", "Pham Quang Sang"),
-                ("Pháº¡m Thu Dung", "Pham Thu Dung"),
-                ("Pháº¡m VÄfn S", "Pham Van Son"),
-                ("Nguyá»...n Äá»...", "Nguyen Duc Trong"),
-                ("Nguyá»...n KhÃ¡...", "Nguyen Khanh Huyen"),
-                ("Nguyá»...n", "Nguyen"),
-                ("Nguyá»", "Nguyen"),
-                ("HÃ  VÄfn Ã", "Ha Van Y"),
-                ("TÃ¡Âºnh Xuân", "Ta Hong Xuan"),
-                ("LÃ¢m Quá»‘c", "Lam Quoc Vinh"),
-                ("LÃª TÃ¢n", "Le Tan Phat"),
-                ("Cao VÄfn ThÃ¡", "Cao Van Thang"),
-                ("Cao Thi Mo", "Cao Thi Mo"),
-                ("Chu Thá»‹ Sen", "Chu Thi Sen"),
-                ("Chu Thá»‹", "Chu Thi Sen"),
-                ("Trinh Van Quan", "Trinh Van Quan"),
-                ("Vo Gia Huy", "Vo Gia Huy"),
-                ("Vuong Thi Uyen", "Vuong Thi Uyen"),
-                ("Vo Kim Ngan", "Vo Kim Ngan"),
-                ("Bui Minh Khang", "Bui Minh Khang"),
-                ("Dinh Thi Lan", "Dinh Thi Lan"),
-                ("Dinh Van Tien", "Dinh Van Tien"),
-                ("Do Thi Giang", "Do Thi Giang"),
-                ("Do Van Hung", "Do Van Hung"),
-                ("Doan Thi Nga", "Doan Thi Nga"),
-                ("Duong Hoai Phuc", "Duong Hoai Phuc"),
-                ("HÃ  Ná»™i", "Ha Noi"),
-                ("Thanh HÃ³a", "Thanh Hoa"),
-                ("Ninh BÃ¬nh", "Ninh Binh"),
-                ("Quáº£ng Ninh", "Quang Ninh"),
-                ("Nghá»‡ An", "Nghe An"),
-                ("Nam Äá»‹nh", "Nam Dinh"),
-                ("ThÃ¡i NguyÃªn", "Thai Nguyen"),
-                ("TÃ¢y Há»“", "Tay Ho"),
-                ("BÃ¡c Ninh", "Bac Ninh"),
-                ("Hai Duong", "Hai Duong"),
-                ("Hung Yen", "Hung Yen"),
-                ("Lang Son", "Lang Son"),
-                ("Da Nang", "Da Nang"),
-                ("Phu Tho", "Phu Tho"),
-                ("Bac Giang", "Bac Giang"),
-                ("Thai Binh", "Thai Binh"),
-                ("Vinh Phuc", "Vinh Phuc"),
-                ("HÃ¡ÂºÂ£i PhÃ²ng", "Hai Phong"),
-                ("ÄÃ¨n chiáº¿u", "Den chieu sang"),
-                ("BÃ³ng ÄÃ¨n", "Bong den LED"),
-                ("ÄÃ£ náº¡p", "Da nap bo sung"),
-                ("Ká»¹ thuáº-t", "Ky thuat vien"),
-                ("Vá»›i", "Voi"),
-                ("Äang", "Dang"),
-                ("Ä", "D"),
-                ("Ã", "a"),
-                ("á", "a"),
-                ("Â", "A"),
-                ("Æ", ""),
-                ("º", ""),
-                ("»", ""),
-                ("¿", ""),
-                ("¡", ""),
-                ("²", ""),
-                ("´", ""),
-                ("`", ""),
-                ("ˆ", ""),
-                ("~", "")
+                ("CÃfn", "Căn"),
+                ("CÄfn", "Căn"),
+                ("Äá»— Diá»‡u Linh", "Đỗ Diệu Linh"),
+                ("Äáº·ng Tiáº¿n Ä", "Đặng Tiến Đ"),
+                ("Nguyá»...n", "Nguyễn"),
+                ("Nguyá»", "Nguyễn"),
+                ("HÃ  Ná»™i", "Hà Nội"),
+                ("Thanh HÃ³a", "Thanh Hóa"),
+                ("Ninh BÃ¬nh", "Ninh Bình"),
+                ("Quáº£ng Ninh", "Quảng Ninh"),
+                ("Nghá»‡ An", "Nghệ An"),
+                ("Nam Äá»‹nh", "Nam Định"),
+                ("ThÃ¡i NguyÃªn", "Thái Nguyên"),
+                ("TÃ¢y Há»“", "Tây Hồ"),
+                ("BÃ¡c Ninh", "Bắc Ninh"),
+                ("Äang", "Đang")
             };
 
             string res = s;

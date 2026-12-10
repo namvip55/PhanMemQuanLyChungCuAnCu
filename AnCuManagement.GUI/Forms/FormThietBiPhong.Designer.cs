@@ -80,7 +80,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(532, 25);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "UC2: QUẢN LÝ TRANG THIẾT BỊ & TIỆN NGHI BÀN GIAO PHÒNG";
+            this.lblTitle.Text = "QUẢN LÝ TRANG THIẾT BỊ & TIỆN NGHI BÀN GIAO PHÒNG";
             // 
             // grpChonPhong
             // 
@@ -220,7 +220,7 @@ namespace AnCuManagement.GUI.Forms
             this.cboTinhTrang.Items.AddRange(new object[] {
             "Tốt",
             "Hỏng",
-            "BảoTrì"});
+            "Bảo trì"});
             this.cboTinhTrang.Location = new System.Drawing.Point(530, 28);
             this.cboTinhTrang.Name = "cboTinhTrang";
             this.cboTinhTrang.Size = new System.Drawing.Size(120, 25);

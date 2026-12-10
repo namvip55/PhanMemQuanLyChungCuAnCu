@@ -2,6 +2,7 @@ using System;
 using System.Data;
 using System.Windows.Forms;
 using AnCuManagement.BLL;
+using AnCuManagement.Common;
 using AnCuManagement.DTO;
 
 namespace AnCuManagement.GUI.Forms
@@ -25,9 +26,22 @@ namespace AnCuManagement.GUI.Forms
 
         private void FormKhachThue_Load(object? sender, EventArgs e)
         {
+            dgvKhachThue.CellFormatting -= dgvKhachThue_CellFormatting;
+            dgvKhachThue.CellFormatting += dgvKhachThue_CellFormatting;
+
             cboGioiTinh.SelectedIndex = 0;
             LoadPhongComboBox();
             LoadData();
+        }
+
+        private void dgvKhachThue_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            if (dgvKhachThue.Columns[e.ColumnIndex].Name == "GioiTinh")
+            {
+                e.Value = AppConstants.NormalizeGioiTinh(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
         }
 
         private void LoadPhongComboBox()
@@ -104,11 +118,7 @@ namespace AnCuManagement.GUI.Forms
                 txtCCCD.Text = row.Cells["CCCD"].Value?.ToString() ?? "";
                 txtSoDienThoai.Text = row.Cells["SoDienThoai"].Value?.ToString() ?? "";
                 txtEmail.Text = row.Cells["Email"].Value?.ToString() ?? "";
-                string gt = row.Cells["GioiTinh"].Value?.ToString() ?? "Nam";
-                if (gt.StartsWith("N", StringComparison.OrdinalIgnoreCase) && !gt.Equals("Nam", StringComparison.OrdinalIgnoreCase))
-                    cboGioiTinh.SelectedItem = "Nữ";
-                else
-                    cboGioiTinh.SelectedItem = "Nam";
+                cboGioiTinh.SelectedItem = AppConstants.NormalizeGioiTinh(row.Cells["GioiTinh"].Value?.ToString());
                 txtQueQuan.Text = row.Cells["QueQuan"].Value?.ToString() ?? "";
                 txtDiaChi.Text = row.Cells["DiaChiThuongTru"].Value?.ToString() ?? "";
                 chkLaChuHo.Checked = Convert.ToBoolean(row.Cells["LaChuHo"].Value ?? false);
@@ -147,7 +157,7 @@ namespace AnCuManagement.GUI.Forms
                     SoDienThoai = txtSoDienThoai.Text.Trim(),
                     Email = txtEmail.Text.Trim(),
                     NgaySinh = dtpNgaySinh.Value.Date,
-                    GioiTinh = cboGioiTinh.SelectedItem?.ToString() ?? "Nam",
+                    GioiTinh = AppConstants.NormalizeGioiTinh(cboGioiTinh.SelectedItem?.ToString()),
                     QueQuan = txtQueQuan.Text.Trim(),
                     DiaChiThuongTru = txtDiaChi.Text.Trim(),
                     MaPhong = maPhong,
@@ -156,7 +166,7 @@ namespace AnCuManagement.GUI.Forms
 
                 bool taoTaiKhoan = chkAutoCreateAccount.Checked;
                 var (success, message, id) = _khachThueBLL.ThemKhachThue(kt, taoTaiKhoan);
-                MessageBox.Show(message, "Thông báo (UC3.2)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();
@@ -193,7 +203,7 @@ namespace AnCuManagement.GUI.Forms
                     SoDienThoai = txtSoDienThoai.Text.Trim(),
                     Email = txtEmail.Text.Trim(),
                     NgaySinh = dtpNgaySinh.Value.Date,
-                    GioiTinh = cboGioiTinh.SelectedItem?.ToString() ?? "Nam",
+                    GioiTinh = AppConstants.NormalizeGioiTinh(cboGioiTinh.SelectedItem?.ToString()),
                     QueQuan = txtQueQuan.Text.Trim(),
                     DiaChiThuongTru = txtDiaChi.Text.Trim(),
                     MaPhong = maPhong,
@@ -227,7 +237,7 @@ namespace AnCuManagement.GUI.Forms
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     var (success, message) = _khachThueBLL.XoaMemKhachThue(_selectedMaKhachThue);
-                    MessageBox.Show(message, "Thông báo (UC3.4)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                    MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                     if (success)
                     {
                         LoadData();
@@ -263,7 +273,7 @@ namespace AnCuManagement.GUI.Forms
                 string input = txtTimKiem.Text.Trim();
                 if (string.IsNullOrWhiteSpace(input))
                 {
-                    MessageBox.Show("Vui lòng nhập số CCCD hoặc Số điện thoại vào ô tìm kiếm để xác thực định danh cư dân!", "Yêu cầu thông tin (UC3.5)", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Vui lòng nhập số CCCD hoặc Số điện thoại vào ô tìm kiếm để xác thực định danh cư dân!", "Yêu cầu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtTimKiem.Focus();
                     return;
                 }
@@ -271,14 +281,14 @@ namespace AnCuManagement.GUI.Forms
                 var (success, message, row) = _khachThueBLL.XacThucKhachThue(input);
                 if (success && row != null)
                 {
-                    MessageBox.Show(message, "Kết quả xác thực định danh (UC3.5)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(message, "Kết quả xác thực định danh", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     DataTable dt = _khachThueBLL.TimKiemKhachThue(input);
                     dgvKhachThue.DataSource = dt;
                     FormatGrid();
                 }
                 else
                 {
-                    MessageBox.Show(message, "Không tìm thấy hồ sơ (UC3.5)", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(message, "Không tìm thấy hồ sơ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
             catch (Exception ex)

@@ -88,7 +88,7 @@ namespace AnCuManagement.GUI.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(512, 25);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "UC4: QUẢN LÝ HỢP ĐỒNG THUÊ CĂN HỘ & PHÁP LÝ IN ẤN";
+            this.lblTitle.Text = "QUẢN LÝ HỢP ĐỒNG THUÊ CĂN HỘ & PHÁP LÝ IN ẤN";
             // 
             // grpThongTin
             // 
@@ -204,10 +204,6 @@ namespace AnCuManagement.GUI.Forms
             // 
             this.cboTrangThai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTrangThai.FormattingEnabled = true;
-            this.cboTrangThai.Items.AddRange(new object[] {
-            "HieuLuc",
-            "HetHan",
-            "DaThanhLy"});
             this.cboTrangThai.Location = new System.Drawing.Point(930, 68);
             this.cboTrangThai.Name = "cboTrangThai";
             this.cboTrangThai.Size = new System.Drawing.Size(135, 25);

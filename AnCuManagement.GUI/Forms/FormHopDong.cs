@@ -27,6 +27,13 @@ namespace AnCuManagement.GUI.Forms
 
         private void FormHopDong_Load(object? sender, EventArgs e)
         {
+            cboTrangThai.DisplayMember = "Value";
+            cboTrangThai.ValueMember = "Key";
+            cboTrangThai.DataSource = AppConstants.GetTrangThaiHopDongOptions(false);
+
+            dgvHopDong.CellFormatting -= dgvHopDong_CellFormatting;
+            dgvHopDong.CellFormatting += dgvHopDong_CellFormatting;
+
             cboTrangThai.SelectedIndex = 0;
             dtpNgayBatDau.Value = DateTime.Now;
             dtpNgayKetThuc.Value = DateTime.Now.AddYears(1);
@@ -136,6 +143,16 @@ namespace AnCuManagement.GUI.Forms
             }
         }
 
+        private void dgvHopDong_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null || e.Value == DBNull.Value) return;
+            if (dgvHopDong.Columns[e.ColumnIndex].Name == "TrangThai")
+            {
+                e.Value = AppConstants.ToDisplayTrangThaiHopDong(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
+        }
+
         private void cboPhong_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (cboPhong.SelectedItem is DataRowView drv)
@@ -175,7 +192,7 @@ namespace AnCuManagement.GUI.Forms
 
             txtTienCoc.Text = row.Cells["TienCoc"].Value?.ToString() ?? "";
             txtGiaThue.Text = row.Cells["GiaThueThucTe"].Value?.ToString() ?? "";
-            cboTrangThai.SelectedItem = row.Cells["TrangThai"].Value?.ToString() ?? "HieuLuc";
+            cboTrangThai.SelectedValue = AppConstants.ToCodeTrangThaiHopDong(row.Cells["TrangThai"].Value?.ToString());
             txtGhiChu.Text = row.Cells["GhiChu"].Value?.ToString() ?? "";
         }
 
@@ -214,7 +231,7 @@ namespace AnCuManagement.GUI.Forms
                 };
 
                 var (success, message, id) = _hopDongBLL.ThemHopDong(hd);
-                MessageBox.Show(message, "Thông báo (UC4.1)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();
@@ -239,7 +256,7 @@ namespace AnCuManagement.GUI.Forms
 
                 decimal.TryParse(txtGiaThue.Text.Replace(".", "").Replace(",", "").Trim(), out decimal giaMoi);
                 var (success, message) = _hopDongBLL.GiaHanHopDong(_selectedMaHopDong, dtpNgayKetThuc.Value.Date, giaMoi > 0 ? giaMoi : null);
-                MessageBox.Show(message, "Thông báo (UC4.2)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();
@@ -261,7 +278,7 @@ namespace AnCuManagement.GUI.Forms
                     return;
                 }
 
-                if (MessageBox.Show("Xác nhận thanh lý hợp đồng và trả phòng về trạng thái Trống?", "Xác nhận (UC4.3)", 
+                if (MessageBox.Show("Xác nhận thanh lý hợp đồng và trả phòng về trạng thái Trống?", "Xác nhận", 
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     var (success, message) = _hopDongBLL.ChamDutHopDong(_selectedMaHopDong);
@@ -295,13 +312,14 @@ namespace AnCuManagement.GUI.Forms
 
                 DialogResult dr = MessageBox.Show(
                     $"Bạn muốn gửi yêu cầu cho hợp đồng căn hộ {soPhong}?\n\n- Chọn 'Yes' để yêu cầu GIA HẠN HỢP ĐỒNG.\n- Chọn 'No' để yêu cầu CHẤM DỨT / TRẢ PHÒNG.\n- Chọn 'Cancel' để hủy thao tác.",
-                    "Chọn loại yêu cầu hợp đồng (UC4 & UC7)",
+                    "Chọn loại yêu cầu hợp đồng",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question);
 
                 if (dr == DialogResult.Cancel) return;
 
                 string loai = (dr == DialogResult.Yes) ? "Gia hạn hợp đồng" : "Chấm dứt hợp đồng";
+                string maLoaiYeuCau = (dr == DialogResult.Yes) ? AppConstants.LOAI_YEU_CAU_GIA_HAN_HD : AppConstants.LOAI_YEU_CAU_CHAM_DUT_HD;
                 string tieuDe = $"[Yêu cầu HĐ-{_selectedMaHopDong}] {loai} căn hộ {soPhong}";
                 string noiDung = $"Cư dân: {cboKhachThue.Text} (SĐT: {_currentUser?.SoDienThoai ?? ""}) gửi yêu cầu {loai} cho hợp đồng số HD-{_selectedMaHopDong:D5} căn hộ {soPhong}. Thời hạn kết thúc hiện tại: {dtpNgayKetThuc.Value:dd/MM/yyyy}.";
 
@@ -309,7 +327,7 @@ namespace AnCuManagement.GUI.Forms
                 {
                     MaPhong = maPhong,
                     MaKhachThue = maKhach,
-                    LoaiYeuCau = AppConstants.LOAI_YEU_CAU_HOP_DONG,
+                    LoaiYeuCau = maLoaiYeuCau,
                     TieuDe = tieuDe,
                     NoiDung = noiDung,
                     NgayGui = DateTime.Now,
@@ -320,7 +338,7 @@ namespace AnCuManagement.GUI.Forms
                 var res = ycBLL.ThemYeuCau(yc);
                 if (res.Success)
                 {
-                    MessageBox.Show($"Đã gửi yêu cầu '{loai}' thành công tới Ban Quản lý tòa nhà!\nBan Quản lý sẽ liên hệ lại với bạn sớm.", "Gửi yêu cầu thành công (UC4/UC7)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show($"Đã gửi yêu cầu '{loai}' thành công tới Ban Quản lý tòa nhà!\nBan Quản lý sẽ liên hệ lại với bạn sớm.", "Gửi yêu cầu thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
@@ -377,7 +395,7 @@ BÊN THUÊ (BÊN B):
 (Ký và ghi rõ họ tên)                       (Ký và ghi rõ họ tên)";
 
                 using var dlg = new Form();
-                dlg.Text = $"Bản in Hợp đồng thuê căn hộ {_selectedMaHopDong} (UC4.5)";
+                dlg.Text = $"Bản in Hợp đồng thuê căn hộ {_selectedMaHopDong}";
                 dlg.Size = new System.Drawing.Size(750, 650);
                 dlg.StartPosition = FormStartPosition.CenterParent;
 
@@ -413,7 +431,7 @@ BÊN THUÊ (BÊN B):
                         if (printDlg.ShowDialog(dlg) == DialogResult.OK)
                         {
                             printDoc.Print();
-                            MessageBox.Show("Lệnh in đã được gửi thành công (hoặc file PDF đã xuất lưu)!", "In hợp đồng (UC4.5)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MessageBox.Show("Lệnh in đã được gửi thành công (hoặc file PDF đã xuất lưu)!", "In hợp đồng", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                     }
                     catch (Exception exPrint)

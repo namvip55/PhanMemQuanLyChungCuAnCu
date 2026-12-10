@@ -253,7 +253,7 @@ namespace AnCuManagement.GUI.Forms
                 };
 
                 var (success, message, id) = _chiSoBLL.ThemChiSoDienNuoc(cs);
-                MessageBox.Show(message, "Thông báo (UC5.1)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();
@@ -291,7 +291,7 @@ namespace AnCuManagement.GUI.Forms
                 };
 
                 var (success, message) = _chiSoBLL.CapNhatChiSoDienNuoc(cs);
-                MessageBox.Show(message, "Thông báo (UC5.2)", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                 if (success)
                 {
                     LoadData();
