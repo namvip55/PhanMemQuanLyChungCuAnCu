@@ -26,144 +26,156 @@ namespace AnCuManagement.GUI.Forms
 
         private void InitializeComponent()
         {
-            this.pnlHeader = new System.Windows.Forms.Panel();
-            this.lblHeaderSubtitle = new System.Windows.Forms.Label();
-            this.lblHeaderTitle = new System.Windows.Forms.Label();
-            this.lblTenDangNhap = new System.Windows.Forms.Label();
-            this.txtTenDangNhap = new System.Windows.Forms.TextBox();
-            this.lblMatKhau = new System.Windows.Forms.Label();
-            this.txtMatKhau = new System.Windows.Forms.TextBox();
-            this.btnDangNhap = new System.Windows.Forms.Button();
-            this.btnThoat = new System.Windows.Forms.Button();
-            this.lblThongBao = new System.Windows.Forms.Label();
-            this.lblDemoHint = new System.Windows.Forms.Label();
-            this.pnlHeader.SuspendLayout();
-            this.SuspendLayout();
+            pnlHeader = new Panel();
+            lblHeaderSubtitle = new Label();
+            lblHeaderTitle = new Label();
+            lblTenDangNhap = new Label();
+            txtTenDangNhap = new TextBox();
+            lblMatKhau = new Label();
+            txtMatKhau = new TextBox();
+            btnDangNhap = new Button();
+            btnThoat = new Button();
+            lblThongBao = new Label();
+            lblDemoHint = new Label();
+            pnlHeader.SuspendLayout();
+            SuspendLayout();
             // 
             // pnlHeader
             // 
-            this.pnlHeader.Controls.Add(this.lblHeaderSubtitle);
-            this.pnlHeader.Controls.Add(this.lblHeaderTitle);
-            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
-            this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(480, 85);
-            this.pnlHeader.TabIndex = 0;
+            pnlHeader.Controls.Add(lblHeaderSubtitle);
+            pnlHeader.Controls.Add(lblHeaderTitle);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(4, 5, 4, 5);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(686, 142);
+            pnlHeader.TabIndex = 0;
             // 
             // lblHeaderSubtitle
             // 
-            this.lblHeaderSubtitle.Location = new System.Drawing.Point(0, 48);
-            this.lblHeaderSubtitle.Name = "lblHeaderSubtitle";
-            this.lblHeaderSubtitle.Size = new System.Drawing.Size(480, 20);
-            this.lblHeaderSubtitle.TabIndex = 1;
-            this.lblHeaderSubtitle.Text = "Hệ thống Quản lý Vận hành & Cư dân Thông minh";
-            this.lblHeaderSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblHeaderSubtitle.UseMnemonic = false;
+            lblHeaderSubtitle.Location = new Point(0, 80);
+            lblHeaderSubtitle.Margin = new Padding(4, 0, 4, 0);
+            lblHeaderSubtitle.Name = "lblHeaderSubtitle";
+            lblHeaderSubtitle.Size = new Size(686, 33);
+            lblHeaderSubtitle.TabIndex = 1;
+            lblHeaderSubtitle.Text = "Hệ thống Quản lý Vận hành & Cư dân Thông minh";
+            lblHeaderSubtitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblHeaderSubtitle.UseMnemonic = false;
             // 
             // lblHeaderTitle
             // 
-            this.lblHeaderTitle.Location = new System.Drawing.Point(0, 15);
-            this.lblHeaderTitle.Name = "lblHeaderTitle";
-            this.lblHeaderTitle.Size = new System.Drawing.Size(480, 32);
-            this.lblHeaderTitle.TabIndex = 0;
-            this.lblHeaderTitle.Text = "QUẢN LÝ CHUNG CƯ AN CƯ";
-            this.lblHeaderTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            lblHeaderTitle.Location = new Point(0, 25);
+            lblHeaderTitle.Margin = new Padding(4, 0, 4, 0);
+            lblHeaderTitle.Name = "lblHeaderTitle";
+            lblHeaderTitle.Size = new Size(686, 53);
+            lblHeaderTitle.TabIndex = 0;
+            lblHeaderTitle.Text = "QUẢN LÝ CHUNG CƯ AN CƯ";
+            lblHeaderTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblTenDangNhap
             // 
-            this.lblTenDangNhap.AutoSize = true;
-            this.lblTenDangNhap.Location = new System.Drawing.Point(50, 110);
-            this.lblTenDangNhap.Name = "lblTenDangNhap";
-            this.lblTenDangNhap.Size = new System.Drawing.Size(107, 19);
-            this.lblTenDangNhap.TabIndex = 1;
-            this.lblTenDangNhap.Text = "Tên đăng nhập:";
+            lblTenDangNhap.AutoSize = true;
+            lblTenDangNhap.Location = new Point(71, 183);
+            lblTenDangNhap.Margin = new Padding(4, 0, 4, 0);
+            lblTenDangNhap.Name = "lblTenDangNhap";
+            lblTenDangNhap.Size = new Size(133, 25);
+            lblTenDangNhap.TabIndex = 1;
+            lblTenDangNhap.Text = "Tên đăng nhập:";
             // 
             // txtTenDangNhap
             // 
-            this.txtTenDangNhap.Location = new System.Drawing.Point(50, 133);
-            this.txtTenDangNhap.Name = "txtTenDangNhap";
-            this.txtTenDangNhap.Size = new System.Drawing.Size(380, 27);
-            this.txtTenDangNhap.TabIndex = 2;
+            txtTenDangNhap.Location = new Point(71, 222);
+            txtTenDangNhap.Margin = new Padding(4, 5, 4, 5);
+            txtTenDangNhap.Name = "txtTenDangNhap";
+            txtTenDangNhap.Size = new Size(541, 31);
+            txtTenDangNhap.TabIndex = 2;
             // 
             // lblMatKhau
             // 
-            this.lblMatKhau.AutoSize = true;
-            this.lblMatKhau.Location = new System.Drawing.Point(50, 175);
-            this.lblMatKhau.Name = "lblMatKhau";
-            this.lblMatKhau.Size = new System.Drawing.Size(75, 19);
-            this.lblMatKhau.TabIndex = 3;
-            this.lblMatKhau.Text = "Mật khẩu:";
+            lblMatKhau.AutoSize = true;
+            lblMatKhau.Location = new Point(71, 292);
+            lblMatKhau.Margin = new Padding(4, 0, 4, 0);
+            lblMatKhau.Name = "lblMatKhau";
+            lblMatKhau.Size = new Size(90, 25);
+            lblMatKhau.TabIndex = 3;
+            lblMatKhau.Text = "Mật khẩu:";
             // 
             // txtMatKhau
             // 
-            this.txtMatKhau.Location = new System.Drawing.Point(50, 198);
-            this.txtMatKhau.Name = "txtMatKhau";
-            this.txtMatKhau.PasswordChar = '●';
-            this.txtMatKhau.Size = new System.Drawing.Size(380, 27);
-            this.txtMatKhau.TabIndex = 4;
+            txtMatKhau.Location = new Point(71, 330);
+            txtMatKhau.Margin = new Padding(4, 5, 4, 5);
+            txtMatKhau.Name = "txtMatKhau";
+            txtMatKhau.PasswordChar = '●';
+            txtMatKhau.Size = new Size(541, 31);
+            txtMatKhau.TabIndex = 4;
             // 
             // btnDangNhap
             // 
-            this.btnDangNhap.Location = new System.Drawing.Point(50, 248);
-            this.btnDangNhap.Name = "btnDangNhap";
-            this.btnDangNhap.Size = new System.Drawing.Size(250, 38);
-            this.btnDangNhap.TabIndex = 5;
-            this.btnDangNhap.Text = "ĐĂNG NHẬP";
-            this.btnDangNhap.UseVisualStyleBackColor = true;
-            this.btnDangNhap.Click += new System.EventHandler(this.btnDangNhap_Click);
+            btnDangNhap.Location = new Point(71, 413);
+            btnDangNhap.Margin = new Padding(4, 5, 4, 5);
+            btnDangNhap.Name = "btnDangNhap";
+            btnDangNhap.Size = new Size(357, 63);
+            btnDangNhap.TabIndex = 5;
+            btnDangNhap.Text = "ĐĂNG NHẬP";
+            btnDangNhap.UseVisualStyleBackColor = true;
+            btnDangNhap.Click += btnDangNhap_Click;
             // 
             // btnThoat
             // 
-            this.btnThoat.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnThoat.Location = new System.Drawing.Point(315, 248);
-            this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(115, 38);
-            this.btnThoat.TabIndex = 6;
-            this.btnThoat.Text = "Thoát";
-            this.btnThoat.UseVisualStyleBackColor = true;
-            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
+            btnThoat.DialogResult = DialogResult.Cancel;
+            btnThoat.Location = new Point(450, 413);
+            btnThoat.Margin = new Padding(4, 5, 4, 5);
+            btnThoat.Name = "btnThoat";
+            btnThoat.Size = new Size(164, 63);
+            btnThoat.TabIndex = 6;
+            btnThoat.Text = "Thoát";
+            btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.Click += btnThoat_Click;
             // 
             // lblThongBao
             // 
-            this.lblThongBao.Location = new System.Drawing.Point(50, 295);
-            this.lblThongBao.Name = "lblThongBao";
-            this.lblThongBao.Size = new System.Drawing.Size(380, 36);
-            this.lblThongBao.TabIndex = 7;
-            this.lblThongBao.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            lblThongBao.Location = new Point(71, 484);
+            lblThongBao.Margin = new Padding(4, 0, 4, 0);
+            lblThongBao.Name = "lblThongBao";
+            lblThongBao.Size = new Size(543, 44);
+            lblThongBao.TabIndex = 7;
+            lblThongBao.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblDemoHint
             // 
-            this.lblDemoHint.Location = new System.Drawing.Point(12, 335);
-            this.lblDemoHint.Name = "lblDemoHint";
-            this.lblDemoHint.Size = new System.Drawing.Size(456, 20);
-            this.lblDemoHint.TabIndex = 8;
-            this.lblDemoHint.Text = "Tài khoản demo: admin/admin123 (Chủ nhà) | quanly01/quanly123 | khachthue01/khach123";
-            this.lblDemoHint.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            lblDemoHint.Location = new Point(0, 534);
+            lblDemoHint.Margin = new Padding(4, 0, 4, 0);
+            lblDemoHint.Name = "lblDemoHint";
+            lblDemoHint.Size = new Size(686, 56);
+            lblDemoHint.TabIndex = 8;
+            lblDemoHint.Text = "Tài khoản demo: admin/admin123 (Chủ nhà) | quanly01/quanly123 | khachthue01/khach123";
+            lblDemoHint.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FormLogin
             // 
-            this.AcceptButton = this.btnDangNhap;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.CancelButton = this.btnThoat;
-            this.ClientSize = new System.Drawing.Size(480, 360);
-            this.Controls.Add(this.lblDemoHint);
-            this.Controls.Add(this.lblThongBao);
-            this.Controls.Add(this.btnThoat);
-            this.Controls.Add(this.btnDangNhap);
-            this.Controls.Add(this.txtMatKhau);
-            this.Controls.Add(this.lblMatKhau);
-            this.Controls.Add(this.txtTenDangNhap);
-            this.Controls.Add(this.lblTenDangNhap);
-            this.Controls.Add(this.pnlHeader);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-            this.Name = "FormLogin";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Đăng nhập hệ thống - Quản lý Chung cư An Cư";
-            this.pnlHeader.ResumeLayout(false);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AcceptButton = btnDangNhap;
+            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnThoat;
+            ClientSize = new Size(686, 600);
+            Controls.Add(lblDemoHint);
+            Controls.Add(lblThongBao);
+            Controls.Add(btnThoat);
+            Controls.Add(btnDangNhap);
+            Controls.Add(txtMatKhau);
+            Controls.Add(lblMatKhau);
+            Controls.Add(txtTenDangNhap);
+            Controls.Add(lblTenDangNhap);
+            Controls.Add(pnlHeader);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(4, 5, 4, 5);
+            MaximizeBox = false;
+            Name = "FormLogin";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Đăng nhập hệ thống - Quản lý Chung cư An Cư";
+            pnlHeader.ResumeLayout(false);
+            ResumeLayout(false);
+            PerformLayout();
         }
     }
 }
